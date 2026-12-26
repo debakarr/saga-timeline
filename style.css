@@ -20,6 +20,13 @@
 .t-indiana-jones { --bg: #d9be88; --card: #f1e0b6; --ink: #2a1a0c; --soft: #5a4021; --accent: #951209; --on: #fff2d2; --sky1: #f3b54a; --sky2: #a8551d; --land: #2e1808; --glow: #fff0b0; --line: #5c4223; --face: 'Bowlby One'; }
 .t-pirates       { --bg: #0b2730; --card: #133843; --ink: #f2e8cf; --soft: #a9c6c6; --accent: #e3c06a; --on: #1d1503; --sky1: #1d5563; --sky2: #0a1f27; --land: #020a0d; --glow: #e3c06a; --line: #e9efe0; --face: 'Pirata One'; }
 
+.t-dc            { --bg: #a9d4f2; --card: #f4faff; --ink: #0b1c3a; --soft: #2f4a70; --accent: #a80f1d; --on: #ffffff; --sky1: #7cc0ee; --sky2: #2566b0; --land: #0d2550; --glow: #ffe04a; --line: #ffffff; --face: 'Bangers'; }
+.t-batman        { --bg: #f0c420; --card: #ffe48a; --ink: #14130f; --soft: #4a3c0c; --accent: #14130f; --on: #ffd93b; --sky1: #3b4252; --sky2: #0d0f15; --land: #040508; --glow: #ffe88a; --line: #c9cfdb; --face: 'Limelight'; }
+.t-transformers  { --bg: #0d4650; --card: #10525d; --ink: #f1fbfb; --soft: #b7dcdf; --accent: #ffb06a; --on: #2a1000; --sky1: #ff9b4a; --sky2: #0f5964; --land: #05252b; --glow: #ffd08a; --line: #c4d6da; --face: 'Orbitron'; }
+.t-monsterverse  { --bg: #540b3d; --card: #6d1450; --ink: #fff0f6; --soft: #f0b9d4; --accent: #6df2ff; --on: #1b0214; --sky1: #ff5f8f; --sky2: #4a0a4c; --land: #16020f; --glow: #6df2ff; --line: #ffc4d6; --face: 'Dela Gothic One'; }
+.t-hunger-games  { --bg: #f2dbe4; --card: #fff6f9; --ink: #2a0f1d; --soft: #6a4356; --accent: #96104c; --on: #fff3dc; --sky1: #7a2f1a; --sky2: #140d12; --land: #050304; --glow: #ffb03a; --line: #e9c98a; --face: 'Cinzel'; }
+.t-rocky         { --bg: #99121b; --card: #7c0c14; --ink: #fff6ea; --soft: #ffcfc2; --accent: #ffd54a; --on: #2b0508; --sky1: #ffc27a; --sky2: #4c5f96; --land: #1a1530; --glow: #fff0c0; --line: #f6e8d8; --face: 'Anton'; }
+
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -54,18 +61,19 @@ main { flex: 1; width: 100%; }
 .intro { padding-block: clamp(1rem, 3vw, 2.25rem) clamp(1.5rem, 3vw, 2.5rem); display: grid; grid-template-columns: 1.3fr 1fr; gap: 1rem 3rem; align-items: end; }
 .intro h1 { font-size: clamp(2.5rem, 6vw, 5rem); line-height: .98; font-weight: 800; font-stretch: 112%; letter-spacing: -.03em; }
 .intro p { max-width: 46ch; color: var(--soft); }
-.shelf { display: flex; align-items: flex-end; gap: 3px; height: clamp(24rem, 62svh, 40rem); position: relative; }
+.shelf { display: flex; align-items: flex-end; gap: 3px; height: clamp(22rem, 56svh, 36rem); position: relative; }
+.shelf + .shelf { margin-top: 3.25rem; }
 .shelf::after { content: ''; position: absolute; inset: 100% 0 auto; height: 14px; background: var(--ink); }
 .spine { position: relative; flex: var(--titles) 1 3.6rem; min-width: 0; height: calc(100% - var(--dip)); background: var(--bg); color: var(--ink); text-decoration: none; overflow: hidden; border-radius: 3px 3px 0 0; transition: transform .28s cubic-bezier(.2, .8, .3, 1); }
 .spine .tangle { position: absolute; inset: 0; }
 .spine .poster { inset: auto 0 0; height: 58%; mask: linear-gradient(transparent, #000 45%); }
 .spine:hover, .spine:focus-visible { transform: translateY(-18px); }
 .spine:focus-visible { outline-color: var(--accent); outline-offset: -4px; }
-.spine-name { position: absolute; left: 50%; top: 1rem; translate: -50% 0; writing-mode: vertical-rl; background: var(--bg); padding: .75rem .3rem; font: 400 clamp(1.4rem, 2.3vw, 2.1rem)/1.1 var(--face), Archivo, sans-serif; white-space: nowrap; }
+.spine-name { position: absolute; left: 50%; top: 1rem; translate: -50% 0; writing-mode: vertical-rl; background: var(--bg); padding: .75rem .3rem; font: 400 clamp(1.1rem, min(max(1.4rem, 2.3vw), 3.3svh), 2.1rem)/1.1 var(--face), Archivo, sans-serif; white-space: nowrap; }
 .t-star-wars .spine-name, .t-alien .spine-name { font-size: clamp(1.2rem, 2vw, 1.75rem); }
 .t-matrix .spine-name { font-size: clamp(2rem, 3.2vw, 3rem); }
 .spine-count { position: absolute; inset: auto 0 0; padding: .5rem 0; text-align: center; font-weight: 700; font-size: .9375rem; font-variant-numeric: tabular-nums; background: var(--accent); color: var(--on); }
-.caption { padding-top: 2rem; min-height: 5rem; font-size: 1.125rem; font-weight: 500; }
+.caption { position: sticky; bottom: 0; z-index: 2; margin-top: 14px; padding-block: 1rem; background: var(--bg); font-size: 1.125rem; font-weight: 500; }
 .resume { padding-top: 1rem; }
 .resume h2 { font-size: 1.5rem; margin-bottom: .75rem; }
 .resume ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: .75rem; }
@@ -109,7 +117,7 @@ main { flex: 1; width: 100%; }
 .cover .art, .poster { position: absolute; inset: 0; width: 100%; height: 100%; }
 .poster { object-fit: cover; }
 .poster.whole { object-fit: contain; }
-.number { position: absolute; left: 0; bottom: 0; padding: .25rem .6rem; background: var(--accent); color: var(--on); font-size: .8125rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.number { position: absolute; z-index: 2; left: 0; bottom: 0; padding: .25rem .6rem; background: var(--accent); color: var(--on); font-size: .8125rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .body { position: relative; padding: 1.25rem 1.5rem; display: flex; flex-direction: column; align-items: flex-start; }
 .when { color: var(--accent); font-weight: 700; padding-right: 5.5rem; }
 .card h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.15; font-weight: 700; margin-top: .15rem; }
@@ -162,12 +170,14 @@ main { flex: 1; width: 100%; }
 @media (max-width: 64rem) {
   .intro { grid-template-columns: minmax(0, 1fr); }
   .shelf { flex-direction: column; align-items: stretch; height: auto; }
+  .shelf + .shelf { margin-top: 0; }
   .shelf::after, .caption { display: none; }
   .spine { flex: none; height: 4.5rem; border-radius: 0 3px 3px 0; margin-right: var(--dip); }
   .spine:hover, .spine:focus-visible { transform: translateX(8px); }
   .spine .poster { inset: 0 3.5rem 0 auto; width: 6rem; height: 100%; mask: linear-gradient(90deg, transparent, #000 50%); }
   .spine .tangle { left: 45%; width: calc(55% - 3.5rem); }
   .spine-name { writing-mode: horizontal-tb; left: 0; top: 50%; translate: 0 -50%; padding: .25rem .75rem; }
+  .t-mission .spine-name { font-size: 1.25rem; }
   .spine-count { inset: 0 0 0 auto; width: 3.5rem; display: grid; place-content: center; }
   .resume { padding-top: 2rem; }
 }

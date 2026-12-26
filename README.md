@@ -1,13 +1,13 @@
 # Saga Timeline
 
-Watch orders for eighteen famous film sagas: **https://debakarr.github.io/saga-timeline/**
+Watch orders for twenty-four famous film sagas: **https://debakarr.github.io/saga-timeline/**
 
-![The home page: eighteen sagas as box-set spines on a shelf](preview.png)
+![The home page: twenty-four sagas as box-set spines on two shelves](preview.png)
 
-Star Wars, Alien, Predator, Terminator, Planet of the Apes, Jurassic Park, Wizarding World, Middle-earth, The Matrix, Mad Max, Fast & Furious, The Conjuring, X-Men, James Bond, John Wick, Mission: Impossible, Indiana Jones and Pirates of the Caribbean.
+Star Wars, Alien, Predator, Terminator, Planet of the Apes, Jurassic Park, Harry Potter, Middle-earth, The Matrix, Mad Max, Fast & Furious, The Conjuring, X-Men, James Bond, John Wick, Mission: Impossible, Indiana Jones, Pirates of the Caribbean, DC Universe, Batman, Transformers, Godzilla & Kong, The Hunger Games and Rocky & Creed.
 
 - Switch each saga between story order and release order.
-- Each saga has its own look, taken from its films: a motion tracker for Alien, a gun barrel for Bond, a burning fuse for Mission: Impossible. Several of them move as you tick titles off.
+- Each saga has its own look, taken from its films: a motion tracker for Alien, a gun barrel for Bond, a truck that unfolds into a robot for Transformers. Several of them move as you tick titles off.
 - Tick off what you have seen. Ticks stay in your browser.
 - "Where to watch" opens the title's availability page for your country (TMDB, powered by JustWatch). Direct links to Netflix, Disney+, JioHotstar, HBO Max, Prime Video and Apple TV appear where a title page is known.
 
@@ -35,7 +35,8 @@ python3 -m http.server 8000
 After adding a title, run both with Node 20 or later:
 
 ```sh
-npm run facts   # regenerate data/facts.js, takes about 15 minutes
+npm run facts -- --new   # look up only the added titles
+npm run facts   # or refresh all of data/facts.js, takes 15 minutes or more
 npm run check   # orders, links, covers and theme contrast
 ```
 

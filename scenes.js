@@ -124,6 +124,70 @@ const SCENES = {
     <g class="ship" fill="var(--land)"><path d="M900 400l34 74h260l64-104-76 26H960Z"/><path d="M976 396V130h7v266ZM1066 396V80h8v316ZM1152 396V150h7v246ZM1190 380l120-66 2 6-116 70Z"/>
     <path d="M936 160q46 20 88 0l8 84-14-8-12 14-18-12-20 14-16-14-22 8ZM930 262q50 20 100 0l6 90-20-10-14 14-20-12-22 14-14-12-20 6ZM1020 108q52 22 102 0l8 98-18-10-14 16-24-14-20 16-16-14-24 8ZM1014 224q58 22 116 0l6 122-20-10-18 14-26-14-24 16-18-14-24 6ZM1118 176q42 18 78 0l8 82-18-8-12 12-20-10-18 12-22-6ZM1114 276q46 18 88 0l4 78-18-8-16 12-22-12-18 12-22-4Z"/><path d="M1074 80l44 10-44 16Z"/></g>
     ${range(3).map(i => `<path class="swell" style="--d:${-i * 1.7}s" d="M400 ${470 + i * 28}${range(12).map(() => 'q48 -24 96 0').join('')}V620H400Z" fill="color-mix(in oklab, var(--land) ${40 + i * 22}%, var(--sky1))"/>`).join('')}`),
+  // Morning over the newspaper building. Look, up in the sky.
+  dc: () => svg(`<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="4.5" fill="#fff"/></pattern></defs>
+    <circle cx="1240" cy="150" r="250" fill="url(#dots)" opacity=".5"/><circle cx="1240" cy="150" r="92" fill="var(--glow)"/>
+    <path d="M560 560V400h70v-60h80v90h60V300h90v110h50V350h70v210ZM1200 560V330h80v70h60V270h70v130h40v160Z" fill="var(--sky2)"/>
+    <path d="M1010 560V270h20v-26h100v26h20v290ZM640 560v-90h100v-40h80v60h90v-30h100v100ZM1150 560v-120h90v40h100v-70h100v150Z" fill="var(--land)"/>
+    <g fill="var(--glow)">${range(24).map(i => `<rect x="${1026 + i % 4 * 30}" y="${296 + Math.floor(i / 4) * 40}" width="14" height="20" opacity="${i * 7 % 5 ? .9 : .25}"/>`).join('')}</g>
+    <g fill="none" stroke="#8a5a06" stroke-width="4"><circle cx="1080" cy="188" r="56" fill="#e8b23a"/><ellipse cx="1080" cy="188" rx="24" ry="56"/><path d="M1024 188h112M1034 158h92M1034 218h92"/></g>
+    <ellipse cx="1080" cy="188" rx="94" ry="20" transform="rotate(-14 1080 188)" fill="none" stroke="var(--accent)" stroke-width="11"/>
+    <g class="flyer"><path d="M-300 5L-34-3v8ZM-240 15L-34 5v7Z" fill="#fff" opacity=".85"/><path d="M-62-15q24-3 50 6l-4 14q-28 0-54 13 10-15 8-33Z" fill="#c8101f"/><path d="M-32 0L16-6l10 6-10 6Z" fill="#17459c"/><path d="M14-3l32-8 2 5-30 9Z" fill="#17459c"/><circle cx="24" cy="-3" r="7" fill="#3a2418"/><path d="M-32 0l-24-3v7Z" fill="#c8101f"/></g>`),
+
+  // A lamp on a roof. It burns brighter with every title ticked.
+  batman: () => { const bat = (x, y, s, d) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="bat" style="--d:${d}s" d="M0-4l3-6 3 6q16-16 40-12-12 8-12 20-10-5-18 0-6 2-11 14-6-12-13-14-8-5-18 0 0-12-12-20 24-4 35 12Z" fill="#040508"/></g>`; return svg(`<g fill="#4d566a" opacity=".55"><ellipse cx="1130" cy="140" rx="330" ry="62"/><ellipse cx="960" cy="190" rx="250" ry="46"/><ellipse cx="1290" cy="206" rx="260" ry="50"/></g>
+    <g class="searchlight"><path d="M842 470L1006 92 1254 236 874 482Z" fill="var(--glow)" opacity=".3"/><ellipse cx="1130" cy="164" rx="146" ry="104" transform="rotate(30 1130 164)" fill="var(--glow)" opacity=".92"/></g>
+    ${bat(1100, 150, 1.9, 0)}${bat(1180, 205, 1.2, -.3)}${bat(1060, 224, .9, -.5)}${bat(1262, 120, 1, -.2)}${bat(980, 90, .8, -.6)}
+    <path d="M560 560V430h70v-50h50v-60l14-40 14 40v60h60v70h40v110ZM960 560V400h60v-70h40v-70l16-60 16 60v70h50v90h50v140ZM1390 560V300h50v260Z" fill="#0b0d14"/>
+    <path d="M790 560v-70h150v70ZM828 490l10-32h44l10 32Z" fill="var(--land)"/>
+    <path d="M1150 560V400h290v160Z" fill="var(--land)"/><path d="M1150 400h-58l-20-14 8-16 30 8 40-6h80v28Z" fill="var(--land)"/>
+    <path d="M1196 374q-10-60 22-92l-2-38 12 18h16l12-18-2 38q46 34 62 118-16-10-24 0-14-12-26 0-12-12-26 0-14-14-44-26Z" fill="var(--land)"/>
+    <g fill="var(--glow)">${range(18).map(i => `<rect x="${[604, 700, 980, 1040, 1100, 1404][i % 6]}" y="${430 + Math.floor(i / 6) * 38}" width="7" height="12" opacity="${i % 4 ? .75 : .2}"/>`).join('')}</g>
+    <g stroke-width="2" class="rain">${rainLines(50, 41, '#aab4c8')}</g>`); },
+
+  // A truck that stands up. Each title ticked unfolds it a little further.
+  transformers: () => svg(`<circle cx="1080" cy="330" r="190" fill="var(--glow)" opacity=".9"/><circle cx="1080" cy="330" r="262" fill="var(--glow)" opacity=".25"/>
+    <path d="M560 440l120-30 70 14 110-50 90 40 120-20 130 30 100-44 140 40v140H560Z" fill="#7c3a1c"/><path d="M480 520h960v40H480Z" fill="var(--land)"/>
+    <g stroke="var(--glow)" stroke-width="3" class="sparks">${range(14).map(i => `<path d="M${840 + i * 37 % 480} ${500 - i * 53 % 200}l${i % 2 ? 12 : -12} -20"/>`).join('')}</g>
+    <g class="bot">
+      <g fill="#24394a" stroke="#0a161d" stroke-width="4"><path d="M1012 330h52v150h8v40h-76v-40h16ZM1096 330h52v150h16v40h-76v-40h8Z"/><path d="M1020 400h36v44h-36ZM1104 400h36v44h-36Z" fill="#3f6fb0"/></g>
+      <g class="torso">
+        <g class="helm"><path d="M1044 158V96l14-20h44l14 20v62l-20 14h-32Z" fill="#2c5aa0" stroke="#0a161d" stroke-width="4"/><path d="M1058 128h44v26l-12 12h-20l-12-12Z" fill="#c4d0d6"/><path class="optics" d="M1054 106h52l-6 14h-40Z" fill="#8df3ff"/><path d="M1036 84h10v50h-10ZM1114 84h10v50h-10Z" fill="#9fb0b8"/></g>
+        <g class="arm" style="--fold:66"><path d="M898 176h66v84h-10v90h-46v-90h-10Z" fill="#b3261c" stroke="#0a161d" stroke-width="4"/><circle cx="931" cy="330" r="13" fill="#fff3c4"/></g>
+        <g class="arm" style="--fold:-66"><path d="M1196 176h66v84h-10v90h-46v-90h-10Z" fill="#b3261c" stroke="#0a161d" stroke-width="4"/><circle cx="1229" cy="330" r="13" fill="#fff3c4"/></g>
+        <path d="M950 70h14v110h-14ZM1196 70h14v110h-14Z" fill="#c4d0d6" stroke="#0a161d" stroke-width="3"/>
+        <path d="M1016 270h128v92h-128Z" fill="#9fb0b8" stroke="#0a161d" stroke-width="4"/><path d="M1026 286h108M1026 302h108M1026 318h108M1026 334h108M1026 350h108" stroke="#33454f" stroke-width="5"/>
+        <path d="M966 164h228l8 22v92H958v-92Z" fill="#d0311f" stroke="#0a161d" stroke-width="4"/><path d="M976 190h98v62h-98ZM1086 190h98v62h-98Z" fill="#12313c"/><path d="M984 196h40l-26 50h-14ZM1094 196h40l-26 50h-14Z" fill="#8fd3df" opacity=".6"/>
+      </g>
+      ${[988, 1172].map(x => `<g class="tyre"><circle cx="${x}" cy="450" r="34" fill="#0a1216"/><circle cx="${x}" cy="450" r="15" fill="#9fb0b8"/></g>`).join('')}
+    </g>`),
+
+  // The spines light one by one. Tick everything and it fires.
+  monsterverse: () => { const fins = [[866, 236, 34, -34], [900, 206, 52, -24], [946, 178, 78, -15], [1000, 164, 104, -5], [1062, 170, 116, 6], [1124, 196, 100, 16], [1180, 232, 80, 25], [1230, 274, 60, 32], [1276, 316, 44, 38], [1318, 354, 30, 42]];
+    const fin = ([x, y, h, a]) => `transform="translate(${x} ${y + 22}) rotate(${a})" d="M${-h * .42} 0L${-h * .8} 60H${h * .8}L${h * .42} 0H${-h * .42}L${-h * .5} ${-h * .42}L${-h * .24} ${-h * .4}L${-h * .2} ${-h * .8}L${-h * .02} ${-h * .68}L${h * .1} ${-h * 1.1}L${h * .2} ${-h * .62}L${h * .4} ${-h * .66}L${h * .3} ${-h * .3}L${h * .5} ${-h * .22}L${h * .42} 0Z"`;
+    return svg(`<circle cx="1050" cy="330" r="270" fill="var(--sky1)" opacity=".45"/><circle cx="1050" cy="330" r="180" fill="#ffb18a" opacity=".5"/>
+    <path d="M560 480V400h40v-50h44v70h30v-40h46v60h40v60ZM1330 480V340h34v-50h40v90h36v100Z" fill="#3a0833"/>
+    <path class="breath" d="M790 268L560-60h110L812 254Z" fill="var(--glow)"/>
+    <g class="titan">${fins.map(f => `<path ${fin(f)} fill="#2a0620"/>`).join('')}
+      ${fins.toReversed().map((f, i) => `<path class="fin" style="--i:${i}" ${fin(f)} fill="var(--glow)"/>`).join('')}
+      <path d="M778 268l22-26 40-12 30 6q60-62 150-58 110 6 190 90 70 74 150 100 50 12 80-8-20 60-90 56-60 60-560 60 0-90 34-120l-14-28-40-8-2-16 26-10-32-8Z" fill="var(--land)"/><path d="M826 246l16-4-4 10Z" fill="var(--glow)"/></g>
+    ${range(3).map(i => `<path class="swell" style="--d:${-i * 1.7}s" d="M400 ${448 + i * 34}${range(12).map(() => 'q48 -20 96 0').join('')}V620H400Z" fill="color-mix(in oklab, var(--land) ${35 + i * 25}%, #a11f6c)"/>`).join('')}`); },
+
+  // The arena seen from above: a clock whose hours light up as you tick.
+  'hunger-games': () => { const at = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return `${(1090 + Math.cos(a) * r).toFixed(1)} ${(280 + Math.sin(a) * r).toFixed(1)}`; };
+    return svg(`<circle cx="1090" cy="280" r="262" fill="#1d1a16"/>${range(12).map(i => `<path d="M${at(i * 30 + 1, 74)}L${at(i * 30 + 1, 246)}A246 246 0 0 1 ${at(i * 30 + 29, 246)}L${at(i * 30 + 29, 74)}A74 74 0 0 0 ${at(i * 30 + 1, 74)}Z" fill="#33402a"/><path class="hour" style="--i:${i}" d="M${at(i * 30 + 1, 74)}L${at(i * 30 + 1, 246)}A246 246 0 0 1 ${at(i * 30 + 29, 246)}L${at(i * 30 + 29, 74)}A74 74 0 0 0 ${at(i * 30 + 1, 74)}Z" fill="#e2571b"/>`).join('')}
+    <circle cx="1090" cy="280" r="68" fill="#274a57"/><path d="M1066 292l14-34 22 6 14 26-24 12Z" fill="#c9a45a"/>
+    <g fill="none" stroke="var(--line)" stroke-width="2" opacity=".6"><circle cx="1090" cy="280" r="262"/><circle cx="1090" cy="280" r="272" stroke-dasharray="2 12" stroke-width="8"/></g>
+    <g fill="var(--line)" font-family="Cinzel, serif" font-weight="700" font-size="22" text-anchor="middle">${range(12).map(i => { const [x, y] = at(i * 30 + 15, 220).split(' '); return `<text x="${x}" y="${Number(y) + 8}">${i + 1}</text>`; }).join('')}</g>
+    <g class="arrow"><path d="M-250 0Q-120-34 6-7V7Q-120 26-250 0Z" fill="#ff7a1a" opacity=".55"/><path d="M-150 0Q-70-20 8-5V5Q-70 16-150 0Z" fill="var(--glow)"/><path d="M-190-2H10v4H-190Z" fill="#fff6dc"/><path d="M8-9L44 0 8 9Z" fill="#fff6dc"/></g>`); },
+
+  // The steps. One flight, climbed at the speed you watch.
+  rocky: () => svg(`<circle cx="860" cy="330" r="150" fill="var(--glow)" opacity=".8"/><path d="M560 440V380h50v-50h36v70h50v-90h34v70h46v-40h50v60h60v40Z" fill="#6c5b86" opacity=".8"/>
+    <g fill="#d9b48c"><path d="M1130 96L1290 34l150 58v20h-310Z"/><path d="M1140 112h300v16h-300Z"/>${range(6).map(i => `<path d="M${1154 + i * 54} 128h26v112h-26Z"/>`).join('')}</g><path d="M1140 128h300v112h-300Z" fill="#7d5640" opacity=".45"/>
+    <path d="M740 560${range(20).map(i => `V${(540 - i * 15)}H${760 + i * 20}`).join('')}V240H1440V560Z" fill="#b98d6d"/>
+    <g stroke="#7d5640" stroke-width="3" opacity=".8">${range(20).map(i => `<path d="M${740 + i * 20} ${540 - i * 15}H1440"/>`).join('')}</g>
+    <g class="climber"><g class="running" fill="none" stroke="#1a1530" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><circle cx="764" cy="430" r="8" fill="#1a1530"/><path d="M758 452l-8 40" stroke-width="22"/><path d="M750 494l24 12-4 30M750 494l-14 24-24 6M758 454l20 18 16-14M756 454l-22 12-4 20"/></g>
+      <g class="champion" fill="none" stroke="#1a1530" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><circle cx="752" cy="428" r="8" fill="#1a1530"/><path d="M752 452v42" stroke-width="22"/><path d="M750 494l-14 44M754 494l14 44M746 450l-24-18 2-34M758 450l24-18-2-34"/></g></g>`),
 };
 export const scene = saga => `<div class="scene" aria-hidden="true">${SCENES[saga.id](saga)}</div>`;
 export const SCENE_IDS = Object.keys(SCENES);

@@ -49,19 +49,20 @@ function renderHome() {
   document.title = 'Saga Timeline: watch orders for famous film series';
   document.body.className = 'home';
   const started = sagas.filter(s => seenIn(s) && nextUp(s));
+  const half = Math.ceil(sagas.length / 2);
   app.innerHTML = `
     <section class="intro">
       <h1 tabindex="-1">${sagas.length} sagas, put in&nbsp;order</h1>
       <p>Pick one off the shelf. See it in story order or release order, tick off what you have seen, and find where it streams in your country.</p>
     </section>
-    <nav class="shelf" aria-label="Sagas">
-      ${sagas.map((s, i) => `
+    <nav aria-label="Sagas">
+      ${[sagas.slice(0, half), sagas.slice(half)].map(row => `<div class="shelf">${row.map((s, i) => `
         <a class="spine t-${s.id}" href="#/${s.id}" style="--titles:${s.titles.length};--dip:${[0, 22, 8, 30, 14, 4, 26, 12, 34, 6, 20, 10][i % 12]}px" data-caption="${esc(s.tagline)}">
           ${poster(s.titles.find(t => t.id === s.front), { wide: s.layout === 'quad' })}
           ${tangle(s, { width: 100, height: 400 })}
           <span class="spine-name">${esc(s.name)}</span>
           <span class="spine-count">${seenIn(s) ? `${seenIn(s)}/${s.titles.length}` : s.titles.length}<span class="sr"> ${seenIn(s) ? 'seen' : 'titles'}</span></span>
-        </a>`).join('')}
+        </a>`).join('')}</div>`).join('')}
     </nav>
     <p class="caption" id="caption">The threads on each spine run from story order to release order. More crossings, more argument.</p>
     ${started.length ? `

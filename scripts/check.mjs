@@ -12,6 +12,12 @@ const luminance = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 
 const contrast = (a, b) => { const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x); return (hi + .05) / (lo + .05); };
 
 assert.equal(new Set(sagas.map(s => s.id)).size, sagas.length, 'saga ids are unique');
+const articles = new Map();
+for (const { id, wiki } of sagas.flatMap(s => s.titles)) {
+  assert.equal(articles.get(id) ?? wiki, wiki, `${id}: one id, one title`);
+  articles.set(id, wiki);
+}
+assert.equal(new Set(articles.values()).size, articles.size, 'no article is used by two ids');
 for (const s of sagas) {
   assert.equal(new Set(s.titles.map(t => t.id)).size, s.titles.length, `${s.id}: title ids are unique`);
   assert.deepEqual(s.released.map(t => t.release), s.titles.map((_, i) => i), `${s.id}: release order has no gaps`);

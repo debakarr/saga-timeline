@@ -14,7 +14,7 @@ export const sagas = SAGAS.map(s => {
 // Always-current list of services for one title in one country.
 export const whereToWatch = (t, region) => `https://www.themoviedb.org/${t.kind}/${t.tmdb}/watch?locale=${region}`;
 
-const NETFLIX_ORIGINALS = new Set(['t-zero', 'camp-cretaceous', 'chaos-theory']);
+const NETFLIX_ORIGINALS = new Set(['t-zero', 'camp-cretaceous', 'chaos-theory', 'skull-island-series']);
 const DISNEY_OWNED = new Set(['star-wars', 'alien', 'predator', 'apes', 'x-men', 'indiana-jones', 'pirates']);
 
 // Direct title pages, limited to services that plausibly carry the title there.
