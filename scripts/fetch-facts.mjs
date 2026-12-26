@@ -3,7 +3,7 @@
 // Run it from India: Netflix only answers for the country you ask from, and the
 // site shows Netflix links to Indian visitors on the strength of this check.
 import { writeFileSync } from 'node:fs';
-import { SAGAS } from '../data/sagas.js';
+import { SAGAS, REGIONS } from '../data/sagas.js';
 
 const headers = { 'User-Agent': 'saga-timeline-build/1.0' };
 const get = async (host, params) => {
@@ -50,6 +50,21 @@ const isLive = async (service, id) => {
     return res.ok && res.url.includes(expected);
   } catch { return false; }
 };
+// Apple TV carries a title in some countries and answers 404 in others.
+const appleCountries = async (type, id) => (await Promise.all(REGIONS.map(async region => {
+  const url = `https://tv.apple.com/${region.toLowerCase()}/${type}/${id}`;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(20000) });
+      await res.body?.cancel();
+      if (res.ok) return region;
+      if (res.status === 404) return null;
+    } catch { /* try again */ }
+    await new Promise(done => setTimeout(done, 1500));
+  }
+  throw new Error(`Apple TV did not answer for ${url}`);
+}))).filter(Boolean);
+
 const facts = {};
 for (const [wiki, id] of byWiki) {
   const claims = entities[qids.get(wiki)].claims;
@@ -67,6 +82,8 @@ for (const [wiki, id] of byWiki) {
   else f.minutes = Number(values('P2047')[0]?.amount) || undefined;
   f.on = Object.fromEntries(Object.entries(SERVICES).map(([k, props]) => [k, values(...props)[0]]).filter(([, v]) => v));
   for (const [service, value] of Object.entries(f.on)) if (!(await isLive(service, value))) delete f.on[service];
+  const apple = f.on.appleMovie ?? f.on.appleShow;
+  if (apple) f.appleIn = await appleCountries(f.on.appleMovie ? 'movie' : 'show', apple);
   facts[id] = f;
 }
 writeFileSync(new URL('../data/facts.js', import.meta.url),

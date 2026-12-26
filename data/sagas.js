@@ -1,3 +1,6 @@
+// Countries offered in the "Streaming in" menu.
+export const REGIONS = ['IN', 'US', 'GB', 'CA', 'AU', 'IE', 'NZ', 'DE', 'FR', 'ES', 'IT', 'NL', 'SE', 'PL', 'BR', 'MX', 'JP', 'KR', 'SG', 'PH', 'ID', 'ZA', 'AE'];
+
 // Hand-curated. Titles are listed in story order; release order is derived from
 // data/facts.js, which `node scripts/fetch-facts.mjs` generates from Wikidata.
 //
@@ -6,7 +9,7 @@
 // Keep blurbs free of spoilers. The same id in two sagas shares one watched tick.
 export const SAGAS = [
   {
-    id: 'star-wars', name: 'Star Wars', unit: 'Jump', font: 'Krona One',
+    id: 'star-wars', name: 'Star Wars', unit: 'Jump',
     tagline: 'Dated from the Battle of Yavin: BBY before, ABY after.',
     first: 'Watch the 1977 film first, then follow release order. Story order puts thirteen titles ahead of it, and spoils its best reveal.',
     titles: [
@@ -38,7 +41,7 @@ export const SAGAS = [
     ],
   },
   {
-    id: 'alien', name: 'Alien', unit: 'Log', font: 'Michroma',
+    id: 'alien', name: 'Alien', unit: 'Log',
     tagline: 'Three centuries of Weyland-Yutani making the same mistake.',
     first: 'Start with Alien and Aliens. Prometheus works better once you know what everyone is walking towards.',
     titles: [
@@ -55,7 +58,7 @@ export const SAGAS = [
     ],
   },
   {
-    id: 'predator', name: 'Predator', unit: 'Hunt', font: 'Saira Stencil One',
+    id: 'predator', name: 'Predator', unit: 'Hunt',
     tagline: 'One long hunting season, from Viking raids to the far future.',
     first: 'Predator, then Prey. Those two need nothing else, and everything after is a bonus.',
     titles: [
@@ -71,7 +74,7 @@ export const SAGAS = [
     ],
   },
   {
-    id: 'terminator', name: 'Terminator', unit: 'Target', font: 'Chakra Petch',
+    id: 'terminator', name: 'Terminator', unit: 'Target',
     tagline: 'One beginning, five futures. Listed branch by branch.',
     first: 'The Terminator and Terminator 2 are a complete story. After that, pick any one branch.',
     titles: [
@@ -86,7 +89,7 @@ export const SAGAS = [
     ],
   },
   {
-    id: 'apes', name: 'Planet of the Apes', unit: 'Scroll', font: 'Alfa Slab One',
+    id: 'apes', name: 'Planet of the Apes', unit: 'Scroll',
     tagline: 'The first series is a loop. The new one is a straight road.',
     first: 'For one great trilogy, start at Rise and go forward. For the twist, watch the 1968 film before anyone tells you.',
     titles: [
@@ -103,7 +106,7 @@ export const SAGAS = [
     ],
   },
   {
-    id: 'jurassic', name: 'Jurassic Park', unit: 'Specimen', font: 'Caesar Dressing',
+    id: 'jurassic', name: 'Jurassic Park', unit: 'Specimen',
     tagline: 'Hardly tangled at all. They just keep opening the park.',
     first: 'Release order is nearly story order. Watch the 1993 film, and stop whenever you run out of patience with the scientists.',
     titles: [
@@ -119,7 +122,7 @@ export const SAGAS = [
     ],
   },
   {
-    id: 'wizarding-world', name: 'Wizarding World', unit: 'Chapter', font: 'IM Fell English SC',
+    id: 'wizarding-world', name: 'Wizarding World', unit: 'Chapter',
     tagline: 'Seventy years of magic, from a New York suitcase to the last battle.',
     first: 'Watch the eight Harry Potter films, then treat Fantastic Beasts as the appendix.',
     titles: [
@@ -138,7 +141,7 @@ export const SAGAS = [
     ],
   },
   {
-    id: 'middle-earth', name: 'Middle-earth', unit: 'Leaf', font: 'Uncial Antiqua',
+    id: 'middle-earth', name: 'Middle-earth', unit: 'Leaf',
     tagline: 'Thousands of years of trouble over one piece of jewellery.',
     first: 'The Fellowship of the Ring first, always. Go back to The Hobbit only once you miss the place.',
     titles: [
@@ -153,7 +156,7 @@ export const SAGAS = [
     ],
   },
   {
-    id: 'matrix', name: 'The Matrix', unit: 'Node', font: 'VT323',
+    id: 'matrix', name: 'The Matrix', unit: 'Node',
     tagline: 'The year is probably 2199. Nobody inside knows.',
     first: 'The Matrix, then The Animatrix, then the sequels. One Animatrix short leads straight into Reloaded.',
     titles: [
@@ -165,7 +168,7 @@ export const SAGAS = [
     ],
   },
   {
-    id: 'mad-max', name: 'Mad Max', unit: 'Mile', font: 'Rubik Dirt',
+    id: 'mad-max', name: 'Mad Max', unit: 'Mile',
     tagline: 'Told like campfire legend, so the dates never quite add up.',
     first: 'Fury Road needs no homework. If you love it, Furiosa next, then The Road Warrior.',
     titles: [
@@ -177,7 +180,7 @@ export const SAGAS = [
     ],
   },
   {
-    id: 'fast', name: 'Fast & Furious', unit: 'Lap', font: 'Racing Sans One',
+    id: 'fast', name: 'Fast & Furious', unit: 'Lap',
     tagline: 'All because Han was too good to leave in Tokyo.',
     first: 'Release order for the surprise in film six. Story order if you just want Han’s timeline to make sense.',
     titles: [
@@ -195,7 +198,7 @@ export const SAGAS = [
     ],
   },
   {
-    id: 'conjuring', name: 'The Conjuring', unit: 'Case', font: 'Special Elite',
+    id: 'conjuring', name: 'The Conjuring', unit: 'Case',
     tagline: 'The Warrens’ case files, sorted by the year things went wrong.',
     first: 'The Conjuring and The Conjuring 2 are the best way in. Save The Nun for after you have met her.',
     titles: [

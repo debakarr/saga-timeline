@@ -1,5 +1,6 @@
 import { SAGAS } from './data/sagas.js';
 import { FACTS } from './data/facts.js';
+export { REGIONS } from './data/sagas.js';
 
 export const sagas = SAGAS.map(s => {
   const titles = s.titles.map((t, story) => ({ ...t, ...FACTS[t.id], story }));
@@ -9,8 +10,6 @@ export const sagas = SAGAS.map(s => {
   const crossings = titles.reduce((n, a, i) => n + titles.slice(i + 1).filter(b => a.release > b.release).length, 0);
   return { ...s, titles, released, crossings };
 });
-
-export const REGIONS = ['IN', 'US', 'GB', 'CA', 'AU', 'IE', 'NZ', 'DE', 'FR', 'ES', 'IT', 'NL', 'SE', 'PL', 'BR', 'MX', 'JP', 'KR', 'SG', 'PH', 'ID', 'ZA', 'AE'];
 
 // Always-current list of services for one title in one country.
 export const whereToWatch = (t, region) => `https://www.themoviedb.org/${t.kind}/${t.tmdb}/watch?locale=${region}`;
@@ -28,7 +27,7 @@ export function directLinks(t, sagaId, region) {
     on.netflix && (india || NETFLIX_ORIGINALS.has(t.id)) && ['Netflix', `https://www.netflix.com/title/${on.netflix}`],
     on.hbo && !india && ['HBO Max', `https://play.hbomax.com/${on.hbo}`],
     on.prime && ['Prime Video', `https://www.primevideo.com/detail/${on.prime}`],
-    on.appleMovie && ['Apple TV', `https://tv.apple.com/${region.toLowerCase()}/movie/${on.appleMovie}`],
-    on.appleShow && ['Apple TV', `https://tv.apple.com/${region.toLowerCase()}/show/${on.appleShow}`],
+    on.appleMovie && t.appleIn.includes(region) && ['Apple TV', `https://tv.apple.com/${region.toLowerCase()}/movie/${on.appleMovie}`],
+    on.appleShow && t.appleIn.includes(region) && ['Apple TV', `https://tv.apple.com/${region.toLowerCase()}/show/${on.appleShow}`],
   ].filter(Boolean);
 }
