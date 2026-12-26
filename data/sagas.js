@@ -5,11 +5,14 @@ export const REGIONS = ['IN', 'US', 'GB', 'CA', 'AU', 'IE', 'NZ', 'DE', 'FR', 'E
 // data/facts.js, which `node scripts/fetch-facts.mjs` generates from Wikidata.
 //
 // Title tuple: [id, title, Wikipedia article, in-universe date, cover art, blurb, tag?]
-// The cover art string is a little drawing language, see art.js.
+// The cover art string is a little drawing language, see art.js. It shows only
+// while a poster is missing, so newer sagas share one drawing in `art`.
+// `layout` is zig, wall, quad (landscape posters) or rows. `front` is the title
+// whose poster goes on the spine.
 // Keep blurbs free of spoilers. The same id in two sagas shares one watched tick.
 export const SAGAS = [
   {
-    id: 'star-wars', name: 'Star Wars', unit: 'Jump',
+    id: 'star-wars', layout: 'zig', front: 'sw-4', name: 'Star Wars', unit: 'Jump',
     tagline: 'Dated from the Battle of Yavin: BBY before, ABY after.',
     first: 'Watch the 1977 film first, then follow release order. Story order puts thirteen titles ahead of it, and spoils its best reveal.',
     titles: [
@@ -41,7 +44,7 @@ export const SAGAS = [
     ],
   },
   {
-    id: 'alien', name: 'Alien', unit: 'Log',
+    id: 'alien', layout: 'wall', front: 'alien-1979', name: 'Alien', unit: 'Log',
     tagline: 'Three centuries of Weyland-Yutani making the same mistake.',
     first: 'Start with Alien and Aliens. Prometheus works better once you know what everyone is walking towards.',
     titles: [
@@ -58,7 +61,7 @@ export const SAGAS = [
     ],
   },
   {
-    id: 'predator', name: 'Predator', unit: 'Hunt',
+    id: 'predator', layout: 'rows', front: 'predator-1987', name: 'Predator', unit: 'Hunt',
     tagline: 'One long hunting season, from Viking raids to the far future.',
     first: 'Predator, then Prey. Those two need nothing else, and everything after is a bonus.',
     titles: [
@@ -74,7 +77,7 @@ export const SAGAS = [
     ],
   },
   {
-    id: 'terminator', name: 'Terminator', unit: 'Target',
+    id: 'terminator', layout: 'rows', front: 't2', name: 'Terminator', unit: 'Target',
     tagline: 'One beginning, five futures. Listed branch by branch.',
     first: 'The Terminator and Terminator 2 are a complete story. After that, pick any one branch.',
     titles: [
@@ -89,7 +92,7 @@ export const SAGAS = [
     ],
   },
   {
-    id: 'apes', name: 'Planet of the Apes', unit: 'Scroll',
+    id: 'apes', layout: 'rows', front: 'apes-1968', name: 'Planet of the Apes', unit: 'Scroll',
     tagline: 'The first series is a loop. The new one is a straight road.',
     first: 'For one great trilogy, start at Rise and go forward. For the twist, watch the 1968 film before anyone tells you.',
     titles: [
@@ -106,7 +109,7 @@ export const SAGAS = [
     ],
   },
   {
-    id: 'jurassic', name: 'Jurassic Park', unit: 'Specimen',
+    id: 'jurassic', layout: 'wall', front: 'jp-1', name: 'Jurassic Park', unit: 'Specimen',
     tagline: 'Hardly tangled at all. They just keep opening the park.',
     first: 'Release order is nearly story order. Watch the 1993 film, and stop whenever you run out of patience with the scientists.',
     titles: [
@@ -122,7 +125,7 @@ export const SAGAS = [
     ],
   },
   {
-    id: 'wizarding-world', name: 'Wizarding World', unit: 'Chapter',
+    id: 'wizarding-world', layout: 'quad', front: 'hp-1', name: 'Wizarding World', unit: 'Chapter',
     tagline: 'Seventy years of magic, from a New York suitcase to the last battle.',
     first: 'Watch the eight Harry Potter films, then treat Fantastic Beasts as the appendix.',
     titles: [
@@ -141,7 +144,7 @@ export const SAGAS = [
     ],
   },
   {
-    id: 'middle-earth', name: 'Middle-earth', unit: 'Leaf',
+    id: 'middle-earth', layout: 'zig', front: 'lotr-1', name: 'Middle-earth', unit: 'Leaf',
     tagline: 'Thousands of years of trouble over one piece of jewellery.',
     first: 'The Fellowship of the Ring first, always. Go back to The Hobbit only once you miss the place.',
     titles: [
@@ -156,7 +159,7 @@ export const SAGAS = [
     ],
   },
   {
-    id: 'matrix', name: 'The Matrix', unit: 'Node',
+    id: 'matrix', layout: 'rows', front: 'matrix-1', name: 'The Matrix', unit: 'Node',
     tagline: 'The year is probably 2199. Nobody inside knows.',
     first: 'The Matrix, then The Animatrix, then the sequels. One Animatrix short leads straight into Reloaded.',
     titles: [
@@ -168,7 +171,7 @@ export const SAGAS = [
     ],
   },
   {
-    id: 'mad-max', name: 'Mad Max', unit: 'Mile',
+    id: 'mad-max', layout: 'zig', front: 'fury-road', name: 'Mad Max', unit: 'Mile',
     tagline: 'Told like campfire legend, so the dates never quite add up.',
     first: 'Fury Road needs no homework. If you love it, Furiosa next, then The Road Warrior.',
     titles: [
@@ -180,7 +183,7 @@ export const SAGAS = [
     ],
   },
   {
-    id: 'fast', name: 'Fast & Furious', unit: 'Lap',
+    id: 'fast', layout: 'wall', front: 'ff-1', name: 'Fast & Furious', unit: 'Lap',
     tagline: 'All because Han was too good to leave in Tokyo.',
     first: 'Release order for the surprise in film six. Story order if you just want Han’s timeline to make sense.',
     titles: [
@@ -198,7 +201,7 @@ export const SAGAS = [
     ],
   },
   {
-    id: 'conjuring', name: 'The Conjuring', unit: 'Case',
+    id: 'conjuring', layout: 'wall', front: 'conjuring-1', name: 'The Conjuring', unit: 'Case',
     tagline: 'The Warrens’ case files, sorted by the year things went wrong.',
     first: 'The Conjuring and The Conjuring 2 are the best way in. Save The Nun for after you have met her.',
     titles: [
@@ -214,7 +217,115 @@ export const SAGAS = [
       ['last-rites', 'Last Rites', 'The Conjuring: Last Rites', '1986', 'moon 140 65 16;house 100 200;cross 100 110 28', 'The Smurl haunting, and the Warrens’ final case.'],
     ],
   },
+  {
+    id: 'x-men', layout: 'wall', front: 'x-men-1', name: 'X-Men', unit: 'File', art: 'stars;planet 100 110 48;beam 60;beam 140;grid 235',
+    tagline: 'Two timelines, because Wolverine went back to 1973 and changed the second one.',
+    first: 'Release order, starting in 2000. Days of Future Past only lands if you know both casts, and Logan is best saved for late.',
+    titles: [
+      ['x-origins', 'X-Men Origins: Wolverine', 'X-Men Origins: Wolverine', '1845 to 1979', '', 'How Logan got the claws, the metal and the missing memories.', 'Original timeline'],
+      ['first-class', 'X-Men: First Class', 'X-Men: First Class', '1962', '', 'Charles and Erik are friends, for one Cuban Missile Crisis only.', 'Original timeline'],
+      ['x-men-1', 'X-Men', 'X-Men (film)', 'Early 2000s', '', 'A drifter with claws and a runaway who cannot be touched find a school.', 'Original timeline'],
+      ['x-men-2', 'X2', 'X2 (film)', 'Soon after X-Men', '', 'An attack on the White House forces the X-Men to team up with Magneto.', 'Original timeline'],
+      ['x-men-3', 'X-Men: The Last Stand', 'X-Men: The Last Stand', 'After X2', '', 'Somebody has invented a cure, and not everyone thinks they are ill.', 'Original timeline'],
+      ['the-wolverine', 'The Wolverine', 'The Wolverine (film)', 'After The Last Stand', '', 'Logan goes to Japan to say goodbye to a man he saved in 1945.', 'Original timeline'],
+      ['dofp', 'X-Men: Days of Future Past', 'X-Men: Days of Future Past', '2023 and 1973', '', 'The last X-Men send Wolverine back fifty years to stop the war that is killing them.', 'Where the timeline splits'],
+      ['x-apocalypse', 'X-Men: Apocalypse', 'X-Men: Apocalypse', '1983', '', 'The first mutant wakes up in the eighties and dislikes it.', 'Revised timeline'],
+      ['dark-phoenix', 'Dark Phoenix', 'Dark Phoenix (film)', '1992', '', 'A rescue in space leaves Jean Grey with far too much power.', 'Revised timeline'],
+      ['deadpool-1', 'Deadpool', 'Deadpool (film)', '2010s', '', 'A mercenary who knows he is in a film wants his face back.', 'Revised timeline'],
+      ['deadpool-2', 'Deadpool 2', 'Deadpool 2', 'After Deadpool', '', 'A soldier from the future wants a boy dead. Deadpool forms a team, briefly.', 'Revised timeline'],
+      ['new-mutants', 'The New Mutants', 'The New Mutants (film)', 'Not dated', '', 'Five teenagers in a hospital that is not a hospital. Closer to horror.', 'Stands alone'],
+      ['logan', 'Logan', 'Logan (film)', '2029', '', 'An old man, an older man and a girl drive north.', 'Best saved for late'],
+      ['deadpool-wolverine', 'Deadpool & Wolverine', 'Deadpool & Wolverine', '2024, and outside time', '', 'Deadpool needs a Wolverine, and shops around. Watch Logan first.', 'Marvel Studios crossover'],
+    ],
+  },
+  {
+    id: 'bond', layout: 'quad', front: 'goldfinger', name: 'James Bond', unit: 'File', art: 'moon 100 120 62;ring 100 120 74;ring 100 120 90',
+    tagline: 'Six official Bonds. Five share one loose story, and Daniel Craig starts it over.',
+    first: 'Casino Royale (2006) if you want a story that builds. Goldfinger if you want the one all the others copy.',
+    titles: [
+      ['dr-no', 'Dr. No', 'Dr. No (film)', 'Jamaica, 1962', '', 'A missing colleague leads Bond to a private island and its owner.', 'Sean Connery'],
+      ['russia-with-love', 'From Russia with Love', 'From Russia with Love (film)', 'Istanbul, 1963', '', 'A cipher machine, a defector and a very tense train ride.', 'Sean Connery'],
+      ['goldfinger', 'Goldfinger', 'Goldfinger (film)', 'Kentucky, 1964', '', 'A man who loves only gold has plans for Fort Knox.', 'Sean Connery'],
+      ['thunderball', 'Thunderball', 'Thunderball (film)', 'The Bahamas, 1965', '', 'Two stolen warheads, and most of the search is underwater.', 'Sean Connery'],
+      ['you-only-live-twice', 'You Only Live Twice', 'You Only Live Twice (film)', 'Japan, 1967', '', 'Spacecraft are vanishing, and the trail ends inside a volcano.', 'Sean Connery'],
+      ['ohmss', 'On Her Majesty’s Secret Service', "On Her Majesty's Secret Service (film)", 'The Swiss Alps, 1969', '', 'Bond goes undercover on a mountaintop, and falls in love for real.', 'George Lazenby'],
+      ['diamonds-are-forever', 'Diamonds Are Forever', 'Diamonds Are Forever (film)', 'Las Vegas, 1971', '', 'Somebody is stockpiling smuggled diamonds, and not for jewellery.', 'Sean Connery'],
+      ['live-and-let-die', 'Live and Let Die', 'Live and Let Die (film)', 'New Orleans, 1973', '', 'Three dead agents, a tarot reader and a lot of crocodiles.', 'Roger Moore'],
+      ['golden-gun', 'The Man with the Golden Gun', 'The Man with the Golden Gun (film)', 'Thailand, 1974', '', 'The best assassin alive appears to have engraved a bullet for Bond.', 'Roger Moore'],
+      ['spy-who-loved-me', 'The Spy Who Loved Me', 'The Spy Who Loved Me (film)', 'Egypt and Sardinia, 1977', '', 'Submarines go missing, so Bond is paired with his Soviet opposite.', 'Roger Moore'],
+      ['moonraker', 'Moonraker', 'Moonraker (film)', 'Venice, Rio and orbit, 1979', '', 'A stolen space shuttle. Yes, he goes to space.', 'Roger Moore'],
+      ['for-your-eyes-only', 'For Your Eyes Only', 'For Your Eyes Only (film)', 'Greece, 1981', '', 'A lost targeting computer, a crossbow and a climb without a rope.', 'Roger Moore'],
+      ['octopussy', 'Octopussy', 'Octopussy', 'Udaipur and Berlin, 1983', '', 'A fake Fabergé egg leads to a palace in India and a travelling circus.', 'Roger Moore'],
+      ['never-say-never', 'Never Say Never Again', 'Never Say Never Again', 'The Riviera, 1983', '', 'Connery returns for a rival studio, in a second go at Thunderball.', 'Not an Eon film, optional'],
+      ['view-to-a-kill', 'A View to a Kill', 'A View to a Kill', 'San Francisco, 1985', '', 'A microchip tycoon wants Silicon Valley gone.', 'Roger Moore'],
+      ['living-daylights', 'The Living Daylights', 'The Living Daylights', 'Vienna and Afghanistan, 1987', '', 'A defection goes too smoothly, and the sniper was a cellist.', 'Timothy Dalton'],
+      ['licence-to-kill', 'Licence to Kill', 'Licence to Kill', 'Florida and Isthmus City, 1989', '', 'Bond resigns to go after the drug lord who hurt his friend.', 'Timothy Dalton'],
+      ['goldeneye', 'GoldenEye', 'GoldenEye', 'Russia and Cuba, 1995', '', 'A satellite weapon from the Cold War ends up with the wrong owner.', 'Pierce Brosnan'],
+      ['tomorrow-never-dies', 'Tomorrow Never Dies', 'Tomorrow Never Dies', 'Saigon, 1997', '', 'A media baron is writing tomorrow’s headlines, then causing them.', 'Pierce Brosnan'],
+      ['world-is-not-enough', 'The World Is Not Enough', 'The World Is Not Enough', 'Azerbaijan and Istanbul, 1999', '', 'Bond guards an oil heiress from a man who feels no pain.', 'Pierce Brosnan'],
+      ['die-another-day', 'Die Another Day', 'Die Another Day', 'Cuba and Iceland, 2002', '', 'After fourteen months in a cell, Bond wants to know who sold him out.', 'Pierce Brosnan'],
+      ['casino-royale', 'Casino Royale', 'Casino Royale (2006 film)', 'Montenegro. New start', '', 'His first mission as 007 is a poker game he cannot afford to lose.', 'Daniel Craig'],
+      ['quantum-of-solace', 'Quantum of Solace', 'Quantum of Solace', 'Bolivia. Right after Casino Royale', '', 'Bond follows the money behind the last film, in a very bad mood.', 'Daniel Craig'],
+      ['skyfall', 'Skyfall', 'Skyfall', 'London and Scotland. Years later', '', 'Somebody from M’s past is taking MI6 apart.', 'Daniel Craig'],
+      ['spectre', 'Spectre', 'Spectre (2015 film)', 'Rome and Morocco. After Skyfall', '', 'A message from the grave points to the people behind everything.', 'Daniel Craig'],
+      ['no-time-to-die', 'No Time to Die', 'No Time to Die', 'Jamaica. Five years after Spectre', '', 'Bond has retired. An old friend turns up with one more job.', 'Daniel Craig'],
+    ],
+  },
+  {
+    id: 'john-wick', layout: 'rows', front: 'wick-1', name: 'John Wick', unit: 'Contract', art: 'rain;city 170;city 215;ring 100 100 40',
+    tagline: 'Four films, a few very bad months, and it all started with a puppy.',
+    first: 'The four John Wick films in a row. Ballerina slots in before Chapter 4, and The Continental can wait.',
+    titles: [
+      ['the-continental', 'The Continental', 'The Continental: From the World of John Wick', '1970s', '', 'How a young Winston Scott came to run New York’s most polite hotel.', 'Prequel series'],
+      ['wick-1', 'John Wick', 'John Wick (film)', 'The first week', '', 'Some men steal a car and kill a dog. They did not ask whose.'],
+      ['wick-2', 'John Wick: Chapter 2', 'John Wick: Chapter 2', 'Days later', '', 'An old debt comes due in Rome, and it cannot be refused.'],
+      ['wick-3', 'John Wick: Chapter 3 – Parabellum', 'John Wick: Chapter 3 – Parabellum', 'Within the hour', '', 'Every assassin in New York gets the same phone alert.'],
+      ['ballerina', 'Ballerina', 'Ballerina (2025 film)', 'Between Chapters 3 and 4', '', 'A dancer trained by the Ruska Roma goes after her father’s killers.', 'Spin-off'],
+      ['wick-4', 'John Wick: Chapter 4', 'John Wick: Chapter 4', 'Months after Chapter 3', '', 'Osaka, Berlin, Paris and one very long staircase.'],
+    ],
+  },
+  {
+    id: 'mission', layout: 'rows', front: 'mi-1', name: 'Mission: Impossible', unit: 'Mission', art: 'grid 200;beam 100;slash',
+    tagline: 'Story order is release order. The only thing that tangles is the plan.',
+    first: 'Start with the 1996 film. In a hurry, go from Ghost Protocol, but see Mission: Impossible III before Fallout.',
+    titles: [
+      ['mi-tv', 'Mission: Impossible (1966 series)', 'Mission: Impossible (1966 TV series)', '1966 to 1973', '', 'The original team, the tape that destroys itself and that theme tune.', 'Optional'],
+      ['mi-1', 'Mission: Impossible', 'Mission: Impossible (film)', '1996', '', 'A job in Prague goes wrong and Ethan Hunt gets the blame.'],
+      ['mi-2', 'Mission: Impossible 2', 'Mission: Impossible 2', '2000', '', 'A stolen virus, a stolen cure and a great many doves.'],
+      ['mi-3', 'Mission: Impossible III', 'Mission: Impossible III', '2006', '', 'Ethan has a fiancée now, which an arms dealer finds useful.'],
+      ['mi-4', 'Ghost Protocol', 'Mission: Impossible – Ghost Protocol', '2011', '', 'The Kremlin blows up, the agency is disowned, and the glove stops working.'],
+      ['mi-5', 'Rogue Nation', 'Mission: Impossible – Rogue Nation', '2015', '', 'A syndicate of missing agents, and one of them may be helping.'],
+      ['mi-6', 'Fallout', 'Mission: Impossible – Fallout', '2018', '', 'Three plutonium cores go astray because Ethan saved his team first.'],
+      ['mi-7', 'Dead Reckoning', 'Mission: Impossible – Dead Reckoning Part One', '2023', '', 'Everyone wants two halves of a key. Nobody knows what it opens.'],
+      ['mi-8', 'The Final Reckoning', 'Mission: Impossible – The Final Reckoning', 'Months after Dead Reckoning', '', 'What the key opens is at the bottom of the sea.'],
+    ],
+  },
+  {
+    id: 'indiana-jones', layout: 'zig', front: 'raiders', name: 'Indiana Jones', unit: 'Journal', art: 'sun 140 80 30;peaks 165;dunes 215;door 100 250 18',
+    tagline: 'The second film comes first. After that he ages at the normal rate.',
+    first: 'Raiders of the Lost Ark, then The Last Crusade. Temple of Doom is a prequel, so nothing is lost by seeing it third.',
+    titles: [
+      ['young-indy', 'The Young Indiana Jones Chronicles', 'The Young Indiana Jones Chronicles', '1908 to 1920', '', 'The boy, then the soldier, meets most of the early twentieth century.', 'Optional'],
+      ['temple-of-doom', 'Indiana Jones and the Temple of Doom', 'Indiana Jones and the Temple of Doom', '1935', '', 'A village in India has lost its sacred stone, and its children.'],
+      ['raiders', 'Raiders of the Lost Ark', 'Raiders of the Lost Ark', '1936', '', 'An archaeologist races the Nazis to the Ark of the Covenant.'],
+      ['last-crusade', 'Indiana Jones and the Last Crusade', 'Indiana Jones and the Last Crusade', '1938', '', 'The Holy Grail is missing. So is Indy’s father, which is worse.'],
+      ['crystal-skull', 'Kingdom of the Crystal Skull', 'Indiana Jones and the Kingdom of the Crystal Skull', '1957', '', 'The Cold War, a skull that attracts metal and a young man on a motorbike.'],
+      ['dial-of-destiny', 'The Dial of Destiny', 'Indiana Jones and the Dial of Destiny', '1969', '', 'Retirement day is interrupted by a goddaughter and half a dial.'],
+    ],
+  },
+  {
+    id: 'pirates', layout: 'rows', front: 'potc-1', name: 'Pirates of the Caribbean', unit: 'Voyage', art: 'moon 135 80 34;waves 205;waves 240',
+    tagline: 'A straight course. It is the captain who wanders.',
+    first: 'The first three tell one story. The last two are extra helpings of Jack Sparrow.',
+    titles: [
+      ['potc-1', 'The Curse of the Black Pearl', 'Pirates of the Caribbean: The Curse of the Black Pearl', 'Where it starts', '', 'A blacksmith needs a pirate to rescue the governor’s daughter from worse pirates.'],
+      ['potc-2', 'Dead Man’s Chest', "Pirates of the Caribbean: Dead Man's Chest", 'A year later', '', 'Jack owes a debt to Davy Jones, and Jones has come to collect.'],
+      ['potc-3', 'At World’s End', "Pirates of the Caribbean: At World's End", 'Right after Dead Man’s Chest', '', 'Nine pirate lords, one meeting, and nobody agrees on anything.'],
+      ['potc-4', 'On Stranger Tides', 'Pirates of the Caribbean: On Stranger Tides', 'Around 1750', '', 'Jack, Blackbeard and the Spanish all want the Fountain of Youth.'],
+      ['potc-5', 'Dead Men Tell No Tales', 'Pirates of the Caribbean: Dead Men Tell No Tales', '22 years after At World’s End', '', 'A ghost captain with a grudge, and two young people with a map nobody can read. Called Salazar’s Revenge in some countries.'],
+    ],
+  },
 ].map(s => ({
   ...s,
-  titles: s.titles.map(([id, title, wiki, when, art, blurb, tag]) => ({ id, title, wiki, when, art, blurb, tag })),
+  titles: s.titles.map(([id, title, wiki, when, art, blurb, tag]) => ({ id, title, wiki, when, art: art || s.art, blurb, tag })),
 }));

@@ -1,0 +1,206 @@
+/* How each saga looks beyond its colours: the moving parts of its heading scene
+   (drawn in scenes.js) and the way its cards are built. --seen runs from 0 to 1. */
+
+/* Star Wars: a crawl of titles above, and a line down the page that is a blade */
+body.t-star-wars, body.t-star-wars .hero { background-image: radial-gradient(1px 1px at 20% 30%, #fff, transparent), radial-gradient(1.5px 1.5px at 70% 60%, #fff, transparent), radial-gradient(1px 1px at 45% 85%, #cfd6ff, transparent), radial-gradient(1px 1px at 88% 12%, #fff, transparent); background-size: 230px 230px, 310px 310px, 190px 190px, 270px 270px; }
+.crawl { position: absolute; inset: 0 2vw 0 auto; width: 46%; perspective: 340px; perspective-origin: 50% 0; overflow: hidden; mask: linear-gradient(transparent 6%, #000 45%); }
+.crawl > div { position: absolute; inset: 0; transform-origin: 50% 100%; transform: rotateX(24deg); color: var(--accent); font-weight: 700; font-size: clamp(1rem, 1.9vw, 1.7rem); line-height: 1.5; text-align: center; }
+.crawl p { animation: crawl 70s linear infinite; }
+@keyframes crawl { from { transform: translateY(12rem); } to { transform: translateY(-75rem); } }
+body.t-star-wars .list::before { width: 6px; margin-left: -1.5px; border-radius: 6px; background: #fff; box-shadow: 0 0 8px 3px #ff4b3e, 0 0 26px 8px #ff2a1f; }
+body.t-star-wars .list::after { content: ''; position: absolute; left: calc(50% - 9px); bottom: 0; width: 18px; height: 6.5rem; border-radius: 4px; background: repeating-linear-gradient(#0000 0 8px, #0006 8px 12px), linear-gradient(90deg, #6d7382, #e9ecf2 45%, #5a5f6d); }
+@media (max-width: 61.99rem) { body.t-star-wars .list::after { display: none; } }
+
+/* Alien: the page is the ship, the heading is the tracker */
+body.t-alien .hero { --bg: #050b09; --ink: #e2efe4; --soft: #9fb8a9; --accent: #cfe83a; background: radial-gradient(circle at 74% 92%, #12362a, #050b09 62%); border-bottom: 14px solid; border-image: repeating-linear-gradient(-45deg, #15181a 0 16px, #f2b705 16px 32px) 14; }
+body.t-alien .hero h1 { letter-spacing: .34em; font-size: clamp(2.1rem, 5.4vw, 5rem); text-transform: uppercase; }
+body.t-alien .card { border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; }
+body.t-alien .switch label:first-child span { border-radius: 8px 0 0 8px; }
+body.t-alien .switch label:last-child span { border-radius: 0 8px 8px 0; }
+body.t-alien .watch { border-radius: 8px; }
+.ping { transform-origin: 1060px 520px; animation: ping 2.4s linear infinite; }
+@keyframes ping { from { transform: scale(.2); opacity: 1; } to { transform: scale(5); opacity: 0; } }
+.blips { animation: blink 2.4s linear infinite; }
+@keyframes blink { 0%, 45% { opacity: .15; } 60% { opacity: 1; } 100% { opacity: .15; } }
+
+/* Predator: point at a poster to see it in heat vision */
+body.t-predator .hero h1 { background: linear-gradient(90deg, #fff04a, #ff8a1f 45%, #ff4f7b); background-clip: text; color: transparent; }
+body.t-predator .card { clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px)); }
+body.t-predator .tick { right: 1.75rem; }
+body.t-predator .number { left: auto; right: 0; }
+body.t-predator .card:hover .poster { filter: url(#thermal); }
+body.t-predator .cover::after { content: ''; position: absolute; left: 50%; top: 32%; width: 34px; height: 30px; translate: -50% 0; opacity: 0; background: radial-gradient(circle at 50% 6px, #ff1a1a 5px, #0000 6px), radial-gradient(circle at 6px 24px, #ff1a1a 5px, #0000 6px), radial-gradient(circle at 28px 24px, #ff1a1a 5px, #0000 6px); }
+body.t-predator .card:hover .cover::after { opacity: 1; }
+.laser { animation: aim 7s ease-in-out infinite; }
+@keyframes aim { 0%, 100% { transform: translate(-240px, 90px); } 40%, 70% { transform: none; } 85% { transform: translate(120px, -60px); } }
+
+/* Terminator: every poster can be acquired */
+body.t-terminator { background-image: repeating-linear-gradient(#0000 0 3px, #0002 3px 4px); }
+body.t-terminator .card { border-left: 6px solid var(--accent); }
+body.t-terminator .cover::after { content: ''; position: absolute; inset: 0; background: #d10000; mix-blend-mode: multiply; opacity: 0; }
+body.t-terminator .cover::before { content: ''; position: absolute; z-index: 1; inset: 12%; opacity: 0; scale: 1.25; transition: scale .25s; --w: linear-gradient(#fff 0 0); background: var(--w) 0 0 / 28px 3px, var(--w) 0 0 / 3px 28px, var(--w) 100% 0 / 28px 3px, var(--w) 100% 0 / 3px 28px, var(--w) 0 100% / 28px 3px, var(--w) 0 100% / 3px 28px, var(--w) 100% 100% / 28px 3px, var(--w) 100% 100% / 3px 28px; background-repeat: no-repeat; }
+body.t-terminator .card:hover .cover::after { opacity: .85; }
+body.t-terminator .card:hover .cover::before { opacity: 1; scale: 1; }
+.lock { transform-origin: 1100px 280px; animation: lock 5s ease-in-out infinite; }
+@keyframes lock { 0%, 20%, 100% { transform: scale(1.16); } 32%, 88% { transform: none; } }
+.readout text { animation: type .4s calc(var(--i, 0) * .12s) backwards; }
+@keyframes type { from { opacity: 0; } }
+
+/* Planet of the Apes: stone slabs in low sun */
+body.t-apes .hero { background: linear-gradient(90deg, var(--bg) 40%, var(--sky1) 70%, var(--sky2)); }
+body.t-apes .card { box-shadow: 8px 8px 0 var(--accent); }
+
+/* Jurassic Park: signs on an electric fence */
+body.t-jurassic .hero { background: linear-gradient(90deg, var(--bg) 45%, #a8501b); }
+body.t-jurassic .card { border: 4px solid var(--accent); border-radius: 6px; overflow: hidden; }
+body.t-jurassic .card::after { content: ''; order: 3; height: 12px; background: repeating-linear-gradient(-45deg, #a8241b 0 14px, var(--accent) 14px 28px); }
+@media (max-width: 39.99rem) { body.t-jurassic .card::after { grid-column: 1 / -1; } }
+@media (min-width: 40rem) { body.t-jurassic .list { background: repeating-linear-gradient(#0000 0 5.6rem, #dfe6d355 5.6rem calc(5.6rem + 3px)); } }
+.flame path { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 1.3s calc(var(--d, 0s) * -1) ease-in-out infinite alternate; }
+@keyframes flicker { 0% { transform: scale(1, 1); } 40% { transform: scale(.86, 1.12) skewX(4deg); } 100% { transform: scale(1.08, .9) skewX(-5deg); } }
+
+/* Wizarding World: portraits in gilt frames, and they do move */
+body.t-wizarding-world .hero { background: linear-gradient(#0c0b26, #2a2860); }
+body.t-wizarding-world :is(.card h3, .tagline) { font-family: 'IM Fell English SC', serif; font-weight: 400; }
+body.t-wizarding-world .card h3 { font-size: 1.7rem; }
+body.t-wizarding-world .cover { border: 10px solid; border-color: #f3d27a #a9761f #8a5c14 #d9a942; box-shadow: inset 0 0 0 3px #5d3c0c; }
+body.t-wizarding-world .poster:not(.whole) { animation: portrait 9s ease-in-out infinite alternate; }
+@keyframes portrait { from { transform: scale(1.02); } to { transform: scale(1.12) translate(-2%, 1.5%); } }
+.float { animation: float 6s var(--d) ease-in-out infinite alternate; }
+@keyframes float { from { transform: translateY(-9px); } to { transform: translateY(11px); } }
+
+/* Middle-earth: round doors and a warm inscription */
+body.t-middle-earth .hero { background: linear-gradient(90deg, var(--bg) 40%, var(--sky1)); }
+body.t-middle-earth .card { border-radius: 2px 40px 2px 2px; overflow: clip; overflow-clip-margin: 3rem; }
+body.t-middle-earth .tick { right: 1.75rem; }
+body.t-middle-earth .list::before { width: 5px; background: linear-gradient(90deg, #8a5206, #ffe3a0, #b8780f); }
+.inscription { animation: embers 5s ease-in-out infinite alternate; }
+@keyframes embers { from { fill: #4a1500; } to { fill: #d43a00; } }
+
+/* The Matrix: everything is a terminal */
+body.t-matrix, body.t-matrix select { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+body.t-matrix { font-size: 1rem; }
+.scene > .code { mask: linear-gradient(90deg, #0000 34%, #000 62%); }
+body.t-matrix .card { border: 1px dashed var(--soft); }
+body.t-matrix .card:hover .poster { filter: grayscale(1) contrast(1.2) brightness(.9) sepia(1) hue-rotate(75deg) saturate(4); }
+body.t-matrix .card h3::before { content: '> '; color: var(--accent); }
+body.t-matrix .card:hover h3::after { content: '█'; color: var(--accent); animation: caret 1s steps(2) infinite; }
+@keyframes caret { to { opacity: 0; } }
+
+/* Mad Max: scrap plate bolted along a road */
+body.t-mad-max .hero { background: linear-gradient(90deg, var(--bg) 40%, var(--sky2) 75%, var(--sky1)); }
+body.t-mad-max .card { background: radial-gradient(circle at 14px 14px, #1f0a02 5px, #0000 6px), radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), #1f0a02 5px, #0000 6px), var(--card); padding: 8px; border: 3px solid #3a1202; }
+body.t-mad-max .card:nth-child(3n) { rotate: -.6deg; }
+body.t-mad-max .card:nth-child(3n+1) { rotate: .5deg; }
+body.t-mad-max .list::before { width: 34px; margin-left: -15px; background: repeating-linear-gradient(#0000 0 26px, var(--accent) 26px 58px) 50% 0 / 5px 100% no-repeat, #2c0c02; }
+.dust { animation: dust 9s ease-in-out infinite alternate; }
+@keyframes dust { from { transform: translateX(-30px); } to { transform: translateX(40px); } }
+.lane { animation: lane .5s linear infinite; }
+@keyframes lane { to { transform: translateY(42px); } }
+
+/* Fast & Furious: underglow, and a rev counter that reads your progress */
+body.t-fast .card { border-radius: 4px; box-shadow: 0 14px 26px -4px #ff3f94, 0 3px 0 #ff3f94; }
+body.t-fast .card:nth-child(even) { box-shadow: 0 14px 26px -4px #2cf0ff, 0 3px 0 #2cf0ff; }
+body.t-fast .list { gap: 2.5rem 1.75rem; }
+body.t-fast .hero h1 { transform: skewX(-6deg); transform-origin: left; }
+.needle { transform-origin: 1090px 290px; transform: rotate(calc(-120deg + var(--seen, 0) * 240deg)); transition: transform .9s cubic-bezier(.3, 1.5, .5, 1); }
+.streaks path { animation: streak 1.1s linear infinite; }
+.streaks path:nth-child(3n) { animation-duration: .8s; }
+@keyframes streak { from { transform: translateX(260px); } to { transform: translateX(-420px); } }
+
+/* The Conjuring: photographs clipped to case files, under a bad bulb */
+body.t-conjuring .hero { background: linear-gradient(90deg, var(--bg), #110705 60%); }
+body.t-conjuring .when, body.t-conjuring .number { font-family: 'Special Elite', monospace; font-weight: 400; }
+body.t-conjuring .cover { margin: 14px 14px 0; border: 9px solid #ece3d2; border-bottom-width: 30px; }
+body.t-conjuring .card:nth-child(odd) .cover { rotate: -1.4deg; }
+body.t-conjuring .card:nth-child(even) .cover { rotate: 1.1deg; }
+@media (max-width: 39.99rem) { body.t-conjuring .cover { margin: 14px 0 14px 12px; border-width: 6px 6px 20px; } }
+body.t-conjuring .poster { filter: sepia(.35) contrast(1.05); }
+body.t-conjuring .card { border-top: 3px solid var(--accent); }
+.lamp { animation: lamp 7s linear infinite; }
+@keyframes lamp { 0%, 61%, 64%, 70%, 100% { opacity: .9; } 62%, 68% { opacity: .25; } 66% { opacity: .7; } }
+.rock { transform-origin: 1100px 482px; animation: rock 3.4s ease-in-out infinite alternate; }
+@keyframes rock { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+
+/* X-Men: panels in school colours, with a visor */
+body.t-x-men .hero { --bg: #0b1a30; --ink: #eef5fc; --soft: #b4c8dd; --accent: #ffe24a; background: linear-gradient(90deg, #0b1a30 45%, #16365f); }
+body.t-x-men :is(.hero h1, .card h3) { font-family: Oxanium, sans-serif; font-weight: 800; }
+body.t-x-men .card { border-top: 10px solid #ffe24a; box-shadow: 0 0 0 2px var(--accent); }
+body.t-x-men .cover::after { content: ''; position: absolute; left: 0; right: 0; top: 34%; height: 10px; background: #ff2c2c; box-shadow: 0 0 22px 8px #ff2c2ccc; scale: 0 1; transform-origin: 0 50%; transition: scale .18s ease-in; }
+body.t-x-men .card:hover .cover::after { scale: 1 1; }
+.mind { animation: mind 5s var(--d) ease-in-out infinite; }
+@keyframes mind { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+/* James Bond: black tie, and landscape posters */
+body.t-bond .hero { --bg: #0a0a0b; --ink: #f7f4ee; --soft: #c4bdb1; --accent: #f7f4ee; background: #0a0a0b; }
+body.t-bond .hero h1 { font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
+body.t-bond .card { background: none; }
+body.t-bond .cover { border: 1px solid #0c0c0d; outline: 7px solid #0c0c0d; }
+body.t-bond .body { padding-inline: 0; }
+body.t-bond .tick { right: 0; }
+body.t-bond .card h3 { font: 500 1.6rem/1.15 Jost, sans-serif; text-transform: uppercase; letter-spacing: .04em; }
+body.t-bond .number { left: 0; border-radius: 0 99px 99px 0; }
+.barrel { transform-origin: 1080px 280px; animation: barrel 60s linear infinite; }
+@keyframes barrel { to { transform: rotate(360deg); } }
+.blood { transform: translateY(calc(-370px + var(--seen, 0) * 370px)); transition: transform 1.2s ease-in; }
+.dots { animation: dots 4s ease-in-out infinite; }
+@keyframes dots { 0% { transform: translateX(-60px); opacity: 0; } 30%, 60% { opacity: 1; } 100% { transform: translateX(110px); opacity: 0; } }
+
+/* John Wick: neon in the rain, and debts settled in gold */
+body.t-john-wick .hero { background: linear-gradient(90deg, var(--bg) 40%, #2b1145 75%, #4a1240); }
+body.t-john-wick .hero h1 { color: #ffd3e0; text-shadow: 0 0 6px #ff6f98, 0 0 22px #ff2e6e, 0 0 60px #ff2e6e; }
+body.t-john-wick .card { border: 2px solid #39c5ff; box-shadow: 0 0 16px #39c5ff66, inset 0 0 16px #39c5ff22; }
+body.t-john-wick .card:nth-child(even) { border-color: #ff6f98; box-shadow: 0 0 16px #ff6f9866, inset 0 0 16px #ff6f9822; }
+body.t-john-wick .tick input { border-radius: 50%; border-color: #e9b949; }
+body.t-john-wick .tick input:checked { background: radial-gradient(circle, #f7d67f 45%, #b77f1c 48% 56%, #e9b949 60%); }
+.neon { filter: drop-shadow(0 0 9px var(--glow)); animation: neon 6s linear infinite; }
+@keyframes neon { 0%, 90%, 94%, 100% { opacity: 1; } 91%, 93% { opacity: .35; } }
+.coin { transform-origin: 1080px 290px; animation: coin 7s ease-in-out infinite; }
+@keyframes coin { 0%, 55%, 100% { transform: none; } 65% { transform: scaleX(.06); } 75% { transform: none; } 85% { transform: scaleX(.06); } }
+.rain { animation: rain .7s linear infinite; }
+@keyframes rain { from { transform: translate(8px, -40px); } to { transform: translate(-6px, 34px); } }
+
+/* Mission: Impossible: the fuse under the bar burns as titles are ticked */
+body.t-mission .hero h1 { font-size: clamp(2.4rem, 5vw, 4.6rem); }
+body.t-mission .bar { border-bottom: 0; }
+body.t-mission .bar::before, body.t-mission .bar::after { content: ''; position: absolute; bottom: 0; }
+body.t-mission .bar::before { inset-inline: 0; height: 4px; background: linear-gradient(90deg, #4a4038 calc(var(--seen, 0) * 100%), #0000 0), repeating-linear-gradient(-60deg, #e8dcc0 0 7px, #a08a5e 7px 11px); }
+body.t-mission .bar::after { left: calc(var(--seen, 0) * 100%); bottom: -9px; width: 22px; height: 22px; translate: -50% 0; border-radius: 50%; background: radial-gradient(#fff 18%, #ffd34a 34%, #ff7a1a 52%, #0000 72%); box-shadow: 0 0 26px 9px #ff8a2a99; animation: spark .22s steps(2) infinite alternate; transition: left .9s; }
+@keyframes spark { from { scale: .8; } to { scale: 1.25; } }
+body.t-mission .card { border: 1px solid #56504a; }
+body.t-mission .blurb::first-line { font-weight: 600; }
+body.t-mission .card.seen .cover::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 78% 22%, #000 0 24%, #ff8a2a 25%, #3a1c06 27%, #0000 46%); }
+.wire { animation: wire 6s ease-in-out infinite alternate; }
+@keyframes wire { from { transform: translateY(-70px); } to { transform: translateY(24px); } }
+.beams { animation: neon 4s linear infinite; }
+
+/* Indiana Jones: pages from a journal, joined by the red line */
+body.t-indiana-jones .hero { background: radial-gradient(circle at 75% 45%, #ead09a, #cda765 85%); }
+body.t-indiana-jones .hero h1 { background: linear-gradient(#f7b21c 15%, #c3200d 85%); background-clip: text; color: transparent; filter: drop-shadow(0 3px 0 #3b1503); padding-block: .08em; transform: rotate(-3deg); transform-origin: left; }
+body.t-indiana-jones .card { box-shadow: 0 2px 0 #b99759, 0 10px 22px #4b2c0b66; padding: 12px; }
+body.t-indiana-jones .cover { border: 5px solid #fbf3dc; rotate: -1.5deg; overflow: visible; }
+body.t-indiana-jones .cover::after { content: ''; position: absolute; left: 50%; top: -16px; width: 74px; height: 22px; translate: -50% 0; rotate: 3deg; background: #d9c079cc; }
+body.t-indiana-jones .list::before { width: 0; background: none; border-left: 5px dashed var(--accent); }
+@media (min-width: 62rem) { body.t-indiana-jones .card::after { content: ''; position: absolute; top: calc(2rem - 9px); left: calc(100% + 2.5rem - 11px); width: 22px; height: 22px; border-radius: 50%; background: var(--accent); }
+  body.t-indiana-jones .card:nth-child(even)::after { left: auto; right: calc(100% + 2.5rem - 11px); } }
+.route { stroke-dasharray: 1; animation: route 9s ease-in-out infinite; }
+@keyframes route { from { stroke-dashoffset: 1; } 70%, 100% { stroke-dashoffset: 0; } }
+.plane { offset-path: path('M700 330Q760 150 900 210T1090 170T1210 260T1370 190'); animation: fly 9s ease-in-out infinite; }
+@keyframes fly { from { offset-distance: 0%; } 70%, 100% { offset-distance: 100%; } }
+
+/* Pirates of the Caribbean: notices nailed up by moonlight */
+body.t-pirates .hero { background: linear-gradient(90deg, var(--bg) 35%, #1d5563); }
+body.t-pirates .hero h1 { font-size: clamp(3rem, 6.8vw, 6.5rem); line-height: .92; }
+body.t-pirates .card { --card: #e6d3a3; --ink: #24170b; --soft: #5b4326; --accent: #7a2410; --on: #fbeecb; color: var(--ink); background: radial-gradient(circle at 50% 12px, #1c1208 5px, #0000 6px), var(--card); clip-path: polygon(0 1%, 6% 0, 21% 1.4%, 47% 0, 70% 1.6%, 88% 0, 100% 1.2%, 99.4% 30%, 100% 62%, 99.2% 98%, 90% 100%, 66% 98.6%, 41% 100%, 18% 98.4%, 4% 100%, 0 97%, .7% 58%, 0 26%); padding: 1.5rem; }
+body.t-pirates .card:hover .poster { filter: grayscale(1) contrast(1.35) brightness(.85) sepia(1) hue-rotate(140deg) saturate(1.6); }
+body.t-pirates .card h3 { font: 400 2.1rem/1 'Pirata One', serif; }
+.ship { transform-origin: 1070px 470px; animation: rock 6s ease-in-out infinite alternate; }
+.swell { animation: swell 5s var(--d) ease-in-out infinite alternate; }
+@keyframes swell { from { transform: translate(-60px, -5px); } to { transform: translate(0, 7px); } }
+
+@media (max-width: 52rem) {
+  .crawl { inset: 0; width: 100%; }
+  .scene > .code { mask: none; }
+  body.t-alien .hero h1 { letter-spacing: .2em; }
+  body:is(.t-apes, .t-jurassic, .t-middle-earth, .t-mad-max, .t-john-wick, .t-pirates, .t-conjuring) .scene { background: linear-gradient(var(--sky1), var(--sky2)); }
+}

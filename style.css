@@ -6,12 +6,19 @@
 .t-terminator    { --bg: #1b2026; --card: #272e37; --ink: #e9eef3; --soft: #a5b2c0; --accent: #ff6b61; --on: #16090a; --sky1: #51606f; --sky2: #171c22; --land: #06080a; --glow: #ff3027; --line: #b9c8d6; --face: 'Chakra Petch'; }
 .t-apes          { --bg: #e5a052; --card: #f3c07d; --ink: #27120a; --soft: #5a2f17; --accent: #7a1a0c; --on: #ffe9c4; --sky1: #f7d489; --sky2: #d2622a; --land: #3a120a; --glow: #fff3cf; --line: #7a2411; --face: 'Alfa Slab One'; }
 .t-jurassic      { --bg: #0f3b29; --card: #18503a; --ink: #f8efd2; --soft: #b5d0b4; --accent: #ffb52e; --on: #23180a; --sky1: #f2a531; --sky2: #a8341b; --land: #071c13; --glow: #ffe07a; --line: #ffd9a0; --face: 'Caesar Dressing'; }
-.t-wizarding-world { --bg: #e8d7ae; --card: #f4e9cb; --ink: #2b1a12; --soft: #64493a; --accent: #751523; --on: #fbeecb; --sky1: #3d3a68; --sky2: #171631; --land: #07071a; --glow: #ffcf5a; --line: #efe3c3; --face: 'IM Fell English SC'; }
+.t-wizarding-world { --bg: #17163a; --card: #232252; --ink: #f6ecd0; --soft: #bdb7da; --accent: #f0c150; --on: #1d1430; --sky1: #3d3a68; --sky2: #171631; --land: #07071a; --glow: #ffcf5a; --line: #efe3c3; --face: 'IM Fell English SC'; }
 .t-middle-earth  { --bg: #b9c7a4; --card: #d5dec4; --ink: #1c2918; --soft: #435139; --accent: #6b3a08; --on: #fdf3da; --sky1: #f0dca0; --sky2: #8aa588; --land: #1d3322; --glow: #d9881a; --line: #4c5f45; --face: 'Uncial Antiqua'; }
 .t-matrix        { --bg: #020a05; --card: #07190e; --ink: #b9ffcb; --soft: #6fc489; --accent: #2bff73; --on: #021007; --sky1: #06361a; --sky2: #010503; --land: #000000; --glow: #7dffa6; --line: #1fd45f; --face: 'VT323'; }
 .t-mad-max       { --bg: #a33609; --card: #862a05; --ink: #fff0d2; --soft: #ffd2a1; --accent: #ffd43b; --on: #3a1202; --sky1: #ffb52e; --sky2: #e0500f; --land: #2c0c02; --glow: #fff2b8; --line: #ffd9a3; --face: 'Rubik Dirt'; }
 .t-fast          { --bg: #0b2f86; --card: #123fa8; --ink: #f2f8ff; --soft: #b9d1ff; --accent: #2cf0ff; --on: #031a3f; --sky1: #ff3f94; --sky2: #2a1a86; --land: #080a38; --glow: #2cf0ff; --line: #ffd0e6; --face: 'Racing Sans One'; }
 .t-conjuring     { --bg: #241512; --card: #33201b; --ink: #ecdcc4; --soft: #bda48f; --accent: #e8604c; --on: #1c0b08; --sky1: #6a4034; --sky2: #1f100d; --land: #080303; --glow: #f0b45c; --line: #cbb399; --face: 'Special Elite'; }
+
+.t-x-men         { --bg: #c3d0dc; --card: #e8eef4; --ink: #0d1722; --soft: #3b4c5e; --accent: #0c3c94; --on: #ffe24a; --sky1: #2a5488; --sky2: #0b1a30; --land: #050c18; --glow: #ffe24a; --line: #cfe0f2; --face: 'Oxanium'; }
+.t-bond          { --bg: #f7f4ee; --card: #ffffff; --ink: #0c0c0d; --soft: #5a544c; --accent: #a3122a; --on: #ffffff; --sky1: #3a3a3f; --sky2: #0a0a0b; --land: #000000; --glow: #f7f4ee; --line: #c9a657; --face: 'Jost'; }
+.t-john-wick     { --bg: #140b16; --card: #231327; --ink: #fbeef2; --soft: #cba9bd; --accent: #ff6f98; --on: #22040f; --sky1: #3a1a55; --sky2: #0d0714; --land: #050208; --glow: #39c5ff; --line: #d8e6ff; --face: 'Tilt Neon'; }
+.t-mission       { --bg: #151515; --card: #222222; --ink: #f6efe3; --soft: #bbb2a4; --accent: #ff8a2a; --on: #1c0d00; --sky1: #4a2a12; --sky2: #0f0f10; --land: #000000; --glow: #ffb04a; --line: #e8e0d2; --face: 'Black Ops One'; }
+.t-indiana-jones { --bg: #d9be88; --card: #f1e0b6; --ink: #2a1a0c; --soft: #5a4021; --accent: #951209; --on: #fff2d2; --sky1: #f3b54a; --sky2: #a8551d; --land: #2e1808; --glow: #fff0b0; --line: #5c4223; --face: 'Bowlby One'; }
+.t-pirates       { --bg: #0b2730; --card: #133843; --ink: #f2e8cf; --soft: #a9c6c6; --accent: #e3c06a; --on: #1d1503; --sky1: #1d5563; --sky2: #0a1f27; --land: #020a0d; --glow: #e3c06a; --line: #e9efe0; --face: 'Pirata One'; }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -27,7 +34,7 @@ main { flex: 1; width: 100%; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 1rem; top: -4rem; z-index: 9; padding: .5rem 1rem; background: var(--ink); color: var(--bg); }
 .skip:focus { top: 1rem; }
-.top, .foot, .intro, .hero, .bar, .list, .pager, .shelf, .caption, .resume { padding-inline: max(clamp(1rem, 4vw, 3.5rem), (100vw - 90rem) / 2); }
+.top, .foot, .intro, .hero, .bar, .list, .tangled, .pager, .shelf, .caption, .resume { padding-inline: max(clamp(1rem, 4vw, 3.5rem), (100vw - 90rem) / 2); }
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1.5rem; padding-block: 1rem; }
 .brand { font-weight: 800; font-stretch: 118%; font-size: 1.125rem; text-decoration: none; }
 .region { font-size: .9375rem; }
@@ -51,6 +58,7 @@ main { flex: 1; width: 100%; }
 .shelf::after { content: ''; position: absolute; inset: 100% 0 auto; height: 14px; background: var(--ink); }
 .spine { position: relative; flex: var(--titles) 1 3.6rem; min-width: 0; height: calc(100% - var(--dip)); background: var(--bg); color: var(--ink); text-decoration: none; overflow: hidden; border-radius: 3px 3px 0 0; transition: transform .28s cubic-bezier(.2, .8, .3, 1); }
 .spine .tangle { position: absolute; inset: 0; }
+.spine .poster { inset: auto 0 0; height: 58%; mask: linear-gradient(transparent, #000 45%); }
 .spine:hover, .spine:focus-visible { transform: translateY(-18px); }
 .spine:focus-visible { outline-color: var(--accent); outline-offset: -4px; }
 .spine-name { position: absolute; left: 50%; top: 1rem; translate: -50% 0; writing-mode: vertical-rl; background: var(--bg); padding: .75rem .3rem; font: 400 clamp(1.4rem, 2.3vw, 2.1rem)/1.1 var(--face), Archivo, sans-serif; white-space: nowrap; }
@@ -62,21 +70,28 @@ main { flex: 1; width: 100%; }
 .resume h2 { font-size: 1.5rem; margin-bottom: .75rem; }
 .resume ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: .75rem; }
 .resume a { display: grid; grid-template-columns: 4.5rem 1fr; align-items: center; gap: 1rem; background: var(--bg); color: var(--ink); text-decoration: none; border-radius: 3px; overflow: hidden; height: 100%; }
-.resume .art { height: 5.5rem; }
+.resume .cover { min-height: 0; height: 6.5rem; }
 .resume b, .resume b + span { display: block; }
 .resume b + span { font-size: .875rem; color: var(--soft); }
 .resume a:hover b { text-decoration: underline; }
 
 /* ---------- Saga page ---------- */
-.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; padding-block: clamp(1.5rem, 4vw, 3.5rem); }
-.hero h1 { font: 400 clamp(2.5rem, 6.4vw, 5.75rem)/1 var(--face), Archivo, sans-serif; color: var(--accent); overflow-wrap: break-word; }
+.hero { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; min-height: clamp(24rem, 62svh, 35rem); padding-block: clamp(2rem, 4vw, 3.5rem); background: var(--bg); color: var(--ink); }
+.hero-text { max-width: min(38rem, 48vw); }
+.scene, .scene > svg, .scene > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene { z-index: -1; }
+@media (min-width: 52.01rem) { .scene > svg { mask: linear-gradient(90deg, #0000 40%, #000 56%); } }
+.hero h1 { font: 400 clamp(2.5rem, 5.6vw, 5.25rem)/1 var(--face), Archivo, sans-serif; color: var(--accent); overflow-wrap: break-word; }
 .t-star-wars .hero h1, .t-alien .hero h1 { font-size: clamp(2.1rem, 5vw, 4.5rem); }
 .t-matrix .hero h1 { font-size: clamp(3.75rem, 10vw, 9rem); line-height: .8; }
 .t-terminator .hero h1 { font-weight: 700; }
 .tagline { font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.4; margin-top: 1.25rem; max-width: 36ch; }
 .first { margin-top: 1rem; color: var(--soft); max-width: 52ch; }
 .first b { color: var(--ink); }
-.knot .tangle { height: clamp(14rem, 34vw, 24rem); }
+.tangled { padding-block: 1rem clamp(2.5rem, 5vw, 4.5rem); }
+.tangled h2 { font-size: clamp(1.4rem, 2.4vw, 2rem); margin-bottom: 1.25rem; }
+.knot { max-width: 62rem; }
+.knot .tangle { height: clamp(14rem, 30vw, 24rem); }
 .knot-axis { display: flex; justify-content: space-between; font-size: .875rem; font-weight: 600; margin-bottom: .5rem; }
 .knot figcaption { margin-top: .75rem; font-size: .9375rem; color: var(--soft); min-height: 3em; }
 .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; padding-block: .75rem; background: var(--bg); border-block: 1px solid color-mix(in oklab, var(--soft) 50%, transparent); font-size: .9375rem; }
@@ -88,11 +103,13 @@ main { flex: 1; width: 100%; }
 .switch input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
 
 .list { padding-block: clamp(1.5rem, 4vw, 3rem); display: grid; gap: 1.5rem; }
-.card { position: relative; display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); background: var(--card); scroll-margin: 6rem; }
-.cover { position: relative; overflow: hidden; min-height: 14rem; }
+.card { position: relative; display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); background: var(--card); scroll-margin: 6rem; }
+.cover { position: relative; overflow: hidden; min-height: 17.25rem; }
 .art { display: block; width: 100%; height: 100%; background: linear-gradient(var(--sky1), var(--sky2)); }
-.cover .art { position: absolute; inset: 0; }
-.number { position: absolute; left: 0; bottom: 0; padding: .25rem .6rem; background: var(--accent); color: var(--on); font-size: .8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cover .art, .poster { position: absolute; inset: 0; width: 100%; height: 100%; }
+.poster { object-fit: cover; }
+.poster.whole { object-fit: contain; }
+.number { position: absolute; left: 0; bottom: 0; padding: .25rem .6rem; background: var(--accent); color: var(--on); font-size: .8125rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .body { position: relative; padding: 1.25rem 1.5rem; display: flex; flex-direction: column; align-items: flex-start; }
 .when { color: var(--accent); font-weight: 700; padding-right: 5.5rem; }
 .card h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.15; font-weight: 700; margin-top: .15rem; }
@@ -108,7 +125,7 @@ main { flex: 1; width: 100%; }
 .tick input { appearance: none; width: 1.6rem; height: 1.6rem; margin: 0; border: 2px solid var(--accent); display: grid; place-items: center; cursor: pointer; }
 .tick input:checked { background: var(--accent); }
 .tick input:checked::after { content: ''; width: .45rem; height: .85rem; border: solid var(--on); border-width: 0 3px 3px 0; transform: translateY(-2px) rotate(45deg); }
-.seen .art { filter: saturate(.25) brightness(.8); }
+.seen :is(.art, .poster) { filter: saturate(.25) brightness(.8); }
 .found { animation: found 1.4s ease-out; }
 @keyframes found { from { box-shadow: 0 0 0 8px var(--accent); } to { box-shadow: 0 0 0 0 transparent; } }
 
@@ -121,66 +138,49 @@ main { flex: 1; width: 100%; }
 
 /* ---------- Layout: two sides of one line ---------- */
 @media (min-width: 62rem) {
-  :is(.t-star-wars, .t-middle-earth, .t-mad-max) > main .list { grid-template-columns: 1fr 1fr; gap: 0 5rem; position: relative; }
-  :is(.t-star-wars, .t-middle-earth, .t-mad-max) > main .list::before { content: ''; position: absolute; inset: 0 auto 0 calc(50% - 1.5px); width: 3px; background: var(--accent); }
-  :is(.t-star-wars, .t-middle-earth, .t-mad-max) > main .card { margin-bottom: 2rem; }
-  :is(.t-star-wars, .t-middle-earth, .t-mad-max) > main .card:nth-child(even) { top: 6rem; }
-  :is(.t-star-wars, .t-middle-earth, .t-mad-max) > main .list { padding-bottom: 9rem; }
-  :is(.t-star-wars, .t-middle-earth, .t-mad-max) > main .card::before { content: ''; position: absolute; top: 2rem; left: 100%; width: 2.5rem; height: 3px; background: var(--accent); }
-  :is(.t-star-wars, .t-middle-earth, .t-mad-max) > main .card:nth-child(even)::before { left: auto; right: 100%; }
+  .l-zig > main .list { grid-template-columns: 1fr 1fr; gap: 0 5rem; position: relative; }
+  .l-zig > main .list::before { content: ''; position: absolute; inset: 0 auto 0 calc(50% - 1.5px); width: 3px; background: var(--accent); }
+  .l-zig > main .card { margin-bottom: 2rem; }
+  .l-zig > main .card:nth-child(even) { top: 6rem; }
+  .l-zig > main .list { padding-bottom: 9rem; }
+  .l-zig > main .card::before { content: ''; position: absolute; top: 2rem; left: 100%; width: 2.5rem; height: 3px; background: var(--accent); }
+  .l-zig > main .card:nth-child(even)::before { left: auto; right: 100%; }
 }
 /* ---------- Layout: a wall of covers ---------- */
 @media (min-width: 40rem) {
-  :is(.t-alien, .t-jurassic, .t-fast, .t-conjuring) > main .list { grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr)); }
-  :is(.t-alien, .t-jurassic, .t-fast, .t-conjuring) > main .card { grid-template-columns: none; grid-template-rows: auto 1fr; }
-  :is(.t-alien, .t-jurassic, .t-fast, .t-conjuring) > main .cover { aspect-ratio: 1 / 1.08; }
+  .l-wall > main .list { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+  .l-wall > main .card { grid-template-columns: none; grid-template-rows: auto 1fr; }
+  .l-wall > main .cover { aspect-ratio: 2 / 2.9; }
 }
 
-/* ---------- Skins ---------- */
-body.t-star-wars { background-image: radial-gradient(1px 1px at 20% 30%, #fff, transparent), radial-gradient(1.5px 1.5px at 70% 60%, #fff, transparent), radial-gradient(1px 1px at 45% 85%, #cfd6ff, transparent), radial-gradient(1px 1px at 88% 12%, #fff, transparent); background-size: 230px 230px, 310px 310px, 190px 190px, 270px 270px; }
-body.t-alien .card { border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; }
-body.t-alien .hero { border-top: 14px solid; border-image: repeating-linear-gradient(-45deg, var(--ink) 0 16px, #f2b705 16px 32px) 14; }
-body.t-alien :is(.watch, .switch label:first-child span, .switch label:last-child span) { border-radius: 8px; }
-body.t-alien .switch label:first-child span { border-radius: 8px 0 0 8px; }
-body.t-alien .switch label:last-child span { border-radius: 0 8px 8px 0; }
-body.t-predator .card { clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px)); }
-body.t-predator .tick { right: 1.75rem; }
-body.t-predator .number { left: auto; right: 0; }
-body.t-predator .hero h1 { background: linear-gradient(90deg, #fff04a, #ff8a1f 45%, #ff4f7b); background-clip: text; color: transparent; }
-body.t-terminator { background-image: repeating-linear-gradient(#0000 0 3px, #0002 3px 4px); }
-body.t-terminator .card { border-left: 6px solid var(--accent); }
-body.t-apes .card { box-shadow: 8px 8px 0 var(--accent); }
-body.t-jurassic .card { border: 4px solid var(--accent); border-radius: 6px; overflow: hidden; }
-body.t-wizarding-world .card { outline: 1px solid var(--accent); outline-offset: 5px; border: 1px solid var(--accent); margin: 6px; }
-body.t-wizarding-world :is(.card h3, .tagline) { font-family: 'IM Fell English SC', serif; font-weight: 400; }
-body.t-wizarding-world .card h3 { font-size: 1.7rem; }
-body.t-middle-earth .card { border-radius: 2px 40px 2px 2px; overflow: clip; overflow-clip-margin: 3rem; }
-body.t-middle-earth .tick { right: 1.75rem; }
-body.t-middle-earth .cover { border-radius: 2px 0 0 2px; }
-body.t-matrix, body.t-matrix select { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
-body.t-matrix { font-size: 1rem; }
-body.t-matrix .card { border: 1px dashed var(--soft); }
-body.t-mad-max .card:nth-child(3n) { rotate: -.6deg; }
-body.t-mad-max .card:nth-child(3n+1) { rotate: .5deg; }
-body.t-fast .card { border-radius: 4px; box-shadow: -6px 0 0 #ff3f94, 6px 0 0 var(--accent); }
-body.t-fast .hero h1 { transform: skewX(-6deg); transform-origin: left; }
-body.t-conjuring .when, body.t-conjuring .number { font-family: 'Special Elite', monospace; font-weight: 400; }
-body.t-conjuring .card { border-top: 3px solid var(--accent); }
+/* ---------- Layout: landscape posters, as they hung outside British cinemas ---------- */
+.l-quad > main .card { grid-template-columns: none; grid-template-rows: auto 1fr; }
+.l-quad > main .cover { aspect-ratio: 4 / 3; min-height: 0; }
+@media (min-width: 40rem) { .l-quad > main .list { grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 2rem 1.5rem; } }
 
 /* ---------- Small screens ---------- */
-@media (max-width: 52rem) {
-  .intro, .hero { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 64rem) {
+  .intro { grid-template-columns: minmax(0, 1fr); }
   .shelf { flex-direction: column; align-items: stretch; height: auto; }
   .shelf::after, .caption { display: none; }
   .spine { flex: none; height: 4.5rem; border-radius: 0 3px 3px 0; margin-right: var(--dip); }
   .spine:hover, .spine:focus-visible { transform: translateX(8px); }
+  .spine .poster { inset: 0 3.5rem 0 auto; width: 6rem; height: 100%; mask: linear-gradient(90deg, transparent, #000 50%); }
   .spine .tangle { left: 45%; width: calc(55% - 3.5rem); }
   .spine-name { writing-mode: horizontal-tb; left: 0; top: 50%; translate: 0 -50%; padding: .25rem .75rem; }
   .spine-count { inset: 0 0 0 auto; width: 3.5rem; display: grid; place-content: center; }
   .resume { padding-top: 2rem; }
 }
+@media (max-width: 52rem) {
+  .hero { min-height: 0; padding-top: 0; }
+  .hero-text { max-width: none; }
+  .scene { position: relative; inset: auto; z-index: auto; width: auto; height: 14rem; margin-inline: calc(-1 * clamp(1rem, 4vw, 3.5rem)); margin-bottom: 1.5rem; }
+}
 @media (max-width: 40rem) {
-  .card { grid-template-columns: 6rem minmax(0, 1fr); }
+  .top { column-gap: .75rem; }
+  .card > .cover { min-height: 0; align-self: start; aspect-ratio: 2 / 3; }
+  .l-quad > main .card > .cover { align-self: auto; aspect-ratio: 4 / 3; }
+  .card { grid-template-columns: 7rem minmax(0, 1fr); }
   .body { padding: 1rem; }
   .bar { font-size: .875rem; }
   .switch span { padding: 0 .75rem; }

@@ -1,5 +1,6 @@
 import { sagas, REGIONS, whereToWatch, directLinks } from './model.js';
 import { cover } from './art.js';
+import { scene, startCode } from './scenes.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const app = $('#app'), regionSelect = $('#region');
@@ -29,6 +30,10 @@ const seenIn = saga => saga.titles.filter(t => seen.has(t.id)).length;
 const ordered = saga => order === 'story' ? saga.titles : saga.released;
 const nextUp = saga => ordered(saga).find(t => !seen.has(t.id));
 
+// The poster sits on top of the drawn cover, which shows through if the image is gone.
+const poster = (t, { wide = false, alt = '' } = {}) => t.poster
+  ? `<img class="poster${(t.poster.w > t.poster.h) === wide ? '' : ' whole'}" src="${esc(t.poster.src)}" width="${t.poster.w}" height="${t.poster.h}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.remove()">` : '';
+
 /* The tangle: one thread per title, from its place in the story to its place in release order. */
 function tangle(saga, { width, height, links }) {
   const y = i => ((i + .5) / saga.titles.length * height).toFixed(1);
@@ -46,12 +51,13 @@ function renderHome() {
   const started = sagas.filter(s => seenIn(s) && nextUp(s));
   app.innerHTML = `
     <section class="intro">
-      <h1 tabindex="-1">Twelve sagas, put in&nbsp;order</h1>
+      <h1 tabindex="-1">${sagas.length} sagas, put in&nbsp;order</h1>
       <p>Pick one off the shelf. See it in story order or release order, tick off what you have seen, and find where it streams in your country.</p>
     </section>
     <nav class="shelf" aria-label="Sagas">
       ${sagas.map((s, i) => `
-        <a class="spine t-${s.id}" href="#/${s.id}" style="--titles:${s.titles.length};--dip:${[0, 22, 8, 30, 14, 4, 26, 12, 34, 6, 20, 10][i]}px" data-caption="${esc(s.tagline)}">
+        <a class="spine t-${s.id}" href="#/${s.id}" style="--titles:${s.titles.length};--dip:${[0, 22, 8, 30, 14, 4, 26, 12, 34, 6, 20, 10][i % 12]}px" data-caption="${esc(s.tagline)}">
+          ${poster(s.titles.find(t => t.id === s.front), { wide: s.layout === 'quad' })}
           ${tangle(s, { width: 100, height: 400 })}
           <span class="spine-name">${esc(s.name)}</span>
           <span class="spine-count">${seenIn(s) ? `${seenIn(s)}/${s.titles.length}` : s.titles.length}<span class="sr"> ${seenIn(s) ? 'seen' : 'titles'}</span></span>
@@ -62,7 +68,7 @@ function renderHome() {
     <section class="resume">
       <h2>Next up</h2>
       <ul>${started.map(s => { const t = nextUp(s); return `
-        <li><a class="t-${s.id}" href="#/${s.id}/${t.id}">${cover(t.art)}<span><b>${esc(t.title)}</b><span>${esc(s.name)}, ${seenIn(s)} of ${s.titles.length} seen</span></span></a></li>`; }).join('')}
+        <li><a class="t-${s.id}" href="#/${s.id}/${t.id}"><span class="cover">${cover(t.art)}${poster(t)}</span><span><b>${esc(t.title)}</b><span>${esc(s.name)}, ${seenIn(s)} of ${s.titles.length} seen</span></span></a></li>`; }).join('')}
       </ul>
     </section>` : ''}`;
   const caption = $('#caption'), hint = caption.textContent;
@@ -85,7 +91,7 @@ function card(t, saga, position) {
   const isSeen = seen.has(t.id);
   return `
     <li class="card${isSeen ? ' seen' : ''}" id="t-${t.id}" data-id="${t.id}" style="view-transition-name:t-${t.id}">
-      <div class="cover">${cover(t.art)}<span class="number">${esc(saga.unit)} ${String(position).padStart(2, '0')}</span></div>
+      <div class="cover">${cover(t.art)}${poster(t, { wide: saga.layout === 'quad', alt: `Poster for ${t.title}` })}<span class="number">${esc(saga.unit)} ${String(position).padStart(2, '0')}</span></div>
       <div class="body">
         <p class="when">${esc(order === 'story' ? t.when : years(t))}</p>
         <h3>${esc(t.title)}</h3>
@@ -104,6 +110,7 @@ const drawList = saga => { $('#list').innerHTML = ordered(saga).map((t, i) => ca
 
 function drawProgress(saga) {
   const next = nextUp(saga);
+  document.body.style.setProperty('--seen', seenIn(saga) / saga.titles.length);
   const minutes = saga.titles.filter(t => t.kind === 'movie' && !seen.has(t.id)).reduce((n, t) => n + t.minutes, 0);
   $('#progress').innerHTML = `<b>${seenIn(saga)} of ${saga.titles.length} seen.</b> ${next
     ? `Next: <a href="#/${saga.id}/${next.id}">${esc(next.title)}</a>${minutes ? `<span class="to-go">. ${plural(Math.ceil(minutes / 60), 'hour')} of film to go.</span>` : ''}`
@@ -112,20 +119,16 @@ function drawProgress(saga) {
 
 function renderSaga(saga) {
   document.title = `${saga.name} watch order | Saga Timeline`;
-  document.body.className = `saga t-${saga.id}`;
+  document.body.className = `saga t-${saga.id} l-${saga.layout}`;
   const i = sagas.indexOf(saga), previous = sagas.at(i - 1), following = sagas[(i + 1) % sagas.length];
   app.innerHTML = `
     <section class="hero">
+      ${scene(saga)}
       <div class="hero-text">
         <h1 tabindex="-1">${esc(saga.name)}</h1>
         <p class="tagline">${esc(saga.tagline)}</p>
         <p class="first"><b>First time?</b> ${esc(saga.first)}</p>
       </div>
-      <figure class="knot">
-        <div class="knot-axis"><span>Story order</span><span>Release order</span></div>
-        ${tangle(saga, { width: 400, height: 300, links: true })}
-        <figcaption id="readout"></figcaption>
-      </figure>
     </section>
     <div class="bar">
       <fieldset class="switch">
@@ -136,12 +139,22 @@ function renderSaga(saga) {
     </div>
     <h2 class="sr">Titles</h2>
     <ol class="list" id="list"></ol>
+    <section class="tangled">
+      <h2>How the two orders tangle</h2>
+      <figure class="knot">
+        <div class="knot-axis"><span>Story order</span><span>Release order</span></div>
+        ${tangle(saga, { width: 400, height: 300, links: true })}
+        <figcaption id="readout"></figcaption>
+      </figure>
+    </section>
     <nav class="pager" aria-label="Other sagas">
       <a class="t-${previous.id}" href="#/${previous.id}"><span>Previous</span><b>${esc(previous.name)}</b></a>
       <a class="t-${following.id}" href="#/${following.id}"><span>Next</span><b>${esc(following.name)}</b></a>
     </nav>`;
   drawList(saga);
   drawProgress(saga);
+  const code = $('canvas.code');
+  if (code) startCode(code);
 
   const readout = $('#readout');
   const rest = saga.crossings ? `${plural(saga.crossings, 'crossing')}. Threads light up as you tick titles off.` : 'No crossings. Threads light up as you tick titles off.';

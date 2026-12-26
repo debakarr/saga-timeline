@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saga Timeline: watch orders for famous film series</title>
-<meta name="description" content="Star Wars, Alien, Predator, Terminator and eight more sagas in story order or release order, with links to where each title streams in your country.">
+<meta name="description" content="Star Wars, James Bond, X-Men, Alien, John Wick and 13 more sagas in story order or release order, with links to where each title streams in your country.">
 <meta property="og:title" content="Saga Timeline">
-<meta property="og:description" content="Twelve film sagas in story order or release order, with links to where each title streams.">
+<meta property="og:description" content="Eighteen film sagas in story order or release order, with links to where each title streams.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://debakarr.github.io/saga-timeline/">
 <meta property="og:image" content="https://debakarr.github.io/saga-timeline/preview.png">
@@ -14,8 +14,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23191522'/%3E%3Cg fill='none' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M5 8C16 8 16 24 27 24' stroke='%23ffd21f'/%3E%3Cpath d='M5 16C16 16 16 8 27 8' stroke='%23ff5a36'/%3E%3Cpath d='M5 24C16 24 16 16 27 16' stroke='%2333d6c0'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Alfa+Slab+One&family=Caesar+Dressing&family=Chakra+Petch:wght@700&family=IM+Fell+English+SC&family=Krona+One&family=Michroma&family=Racing+Sans+One&family=Rubik+Dirt&family=Saira+Stencil+One&family=Special+Elite&family=Uncial+Antiqua&family=VT323&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Alfa+Slab+One&family=Black+Ops+One&family=Bowlby+One&family=Caesar+Dressing&family=Chakra+Petch:wght@700&family=IM+Fell+English+SC&family=Jost:wght@500&family=Krona+One&family=Michroma&family=Oxanium:wght@800&family=Pirata+One&family=Racing+Sans+One&family=Rubik+Dirt&family=Saira+Stencil+One&family=Special+Elite&family=Tilt+Neon&family=Uncial+Antiqua&family=VT323&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sagas.css">
 <script type="module" src="app.js"></script>
 </head>
 <body class="home">
@@ -24,10 +25,11 @@
   <a class="brand" href="#/">Saga Timeline</a>
   <label class="region"><span>Streaming in</span> <select id="region"></select></label>
 </header>
+<svg class="sr" aria-hidden="true"><filter id="thermal" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".4 .5 .1 0 0 .4 .5 .1 0 0 .4 .5 .1 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".05 .1 .75 1 1 1"/><feFuncG type="table" tableValues=".02 .15 .05 .35 .85 1"/><feFuncB type="table" tableValues=".35 .85 .5 .05 .1 .8"/></feComponentTransfer></filter></svg>
 <main id="app" tabindex="-1"><noscript><p>This page draws its timelines with JavaScript, so please turn it on.</p></noscript></main>
 <footer class="foot">
   <p>“Where to watch” opens the title’s availability page on TMDB, powered by JustWatch, for the country you picked. Service links go to that title’s own page and can still depend on your plan.</p>
-  <p>Dates and runtimes from Wikidata. Covers are original drawings. A fan project, not endorsed by TMDB or any studio. Ticks stay on this device. <a href="https://github.com/debakarr/saga-timeline">Source and corrections</a></p>
+  <p>Dates and runtimes from Wikidata. Posters belong to their studios and are shown from <a href="https://en.wikipedia.org/">Wikipedia</a> and <a href="https://www.tvmaze.com/">TVmaze</a> to identify each title. A fan project, not endorsed by any of them, by TMDB or by any studio. Ticks stay on this device. <a href="https://github.com/debakarr/saga-timeline">Source and corrections</a></p>
 </footer>
 </body>
 </html>

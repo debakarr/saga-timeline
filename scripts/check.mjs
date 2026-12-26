@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { sagas, REGIONS, whereToWatch, directLinks } from '../model.js';
 import { SHAPE_NAMES, cover } from '../art.js';
+import { SCENE_IDS, scene } from '../scenes.js';
 
 const css = readFileSync(new URL('../style.css', import.meta.url), 'utf8');
 const luminance = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
@@ -20,9 +21,14 @@ for (const s of sagas) {
     assert.ok(t.kind === 'tv' ? t.episodes : t.minutes, `${t.id}: length`);
     for (const shape of t.art.split(';')) assert.ok(SHAPE_NAMES.includes(shape.split(' ')[0]), `${t.id}: shape ${shape}`);
     assert.doesNotMatch(cover(t.art), /NaN|undefined/, `${t.id}: cover draws`);
+    assert.ok(/^https:\/\/(upload\.wikimedia\.org|static\.tvmaze\.com)\//.test(t.poster?.src) && t.poster.w && t.poster.h, `${t.id}: poster`);
     for (const region of REGIONS) for (const url of [whereToWatch(t, region), ...directLinks(t, s.id, region).map(l => l[1])])
       assert.ok(URL.canParse(url) && !url.includes('undefined'), `${t.id}: ${url}`);
   }
+  assert.ok(s.titles.some(t => t.id === s.front), `${s.id}: front title`);
+  assert.ok(['zig', 'wall', 'quad', 'rows'].includes(s.layout), `${s.id}: layout`);
+  assert.ok(SCENE_IDS.includes(s.id), `${s.id}: scene`);
+  assert.doesNotMatch(scene(s), /NaN|undefined/, `${s.id}: scene draws`);
   const rule = css.match(new RegExp(`^\\.t-${s.id}\\s*\\{(.*)\\}`, 'm'));
   assert.ok(rule, `${s.id}: theme`);
   const v = Object.fromEntries([...rule[1].matchAll(/--(\w+): (#\w{6})/g)].map(m => [m[1], m[2]]));
