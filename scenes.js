@@ -188,6 +188,70 @@ const SCENES = {
     <g stroke="#7d5640" stroke-width="3" opacity=".8">${range(20).map(i => `<path d="M${740 + i * 20} ${540 - i * 15}H1440"/>`).join('')}</g>
     <g class="climber"><g class="running" fill="none" stroke="#1a1530" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><circle cx="764" cy="430" r="8" fill="#1a1530"/><path d="M758 452l-8 40" stroke-width="22"/><path d="M750 494l24 12-4 30M750 494l-14 24-24 6M758 454l20 18 16-14M756 454l-22 12-4 20"/></g>
       <g class="champion" fill="none" stroke="#1a1530" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><circle cx="752" cy="428" r="8" fill="#1a1530"/><path d="M752 452v42" stroke-width="22"/><path d="M750 494l-14 44M754 494l14 44M746 450l-24-18 2-34M758 450l24-18-2-34"/></g></g>`),
+  // Six stones for six phases. The last tick is the snap.
+  marvel: () => { const r = scatter(61), gem = (i, x, y, a, b, c) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#3a2408" stroke="#7a4d0c" stroke-width="5"/><ellipse class="gem" style="--i:${i}" cx="${x}" cy="${y}" rx="${a - 3}" ry="${b - 3}" fill="${c}" color="${c}"/>`;
+    return svg(`${range(80).map(() => `<circle cx="${(520 + r() * 920).toFixed(0)}" cy="${(r() * 560).toFixed(0)}" r="${(.6 + r() * 1.8).toFixed(1)}" fill="#fff" opacity="${(.3 + r() * .7).toFixed(2)}"/>`).join('')}
+    <circle cx="1330" cy="110" r="150" fill="#8a4fd0" opacity=".35"/><circle cx="1330" cy="110" r="96" fill="#b98af0" opacity=".5"/>
+    <circle class="snap" cx="1075" cy="250" r="330" fill="url(#snap)"/><defs><radialGradient id="snap"><stop stop-color="#fff"/><stop offset=".35" stop-color="#ffe9b0" stop-opacity=".8"/><stop offset="1" stop-color="#ffb53a" stop-opacity="0"/></radialGradient><linearGradient id="gold" x2="1"><stop stop-color="#8f5a0c"/><stop offset=".35" stop-color="#f7cd62"/><stop offset=".6" stop-color="#dda02a"/><stop offset="1" stop-color="#8a540a"/></linearGradient></defs>
+    <g fill="url(#gold)" stroke="#5a3606" stroke-width="5" stroke-linejoin="round"><path d="M950 440h250l44 160H906Z"/><path d="M930 420h290v34H930Z"/>
+      ${[[958, 96, 52], [1018, 62, 54], [1080, 74, 54], [1142, 112, 48]].map(([x, y, w]) => `<path d="M${x} 250V${y + 24}q0-24 ${w / 2}-24t${w / 2} 24V250Z"/><path d="M${x} ${y + 62}h${w}M${x} ${y + 68}h${w}" fill="none"/>`).join('')}
+      <path d="M1196 330l44-74q18-22 38-8t8 38l-50 104q-14 26-46 34Z"/><path d="M944 230h258l12 100-30 96H966l-34-96Z"/></g>
+    <g fill="none" stroke="#7a4d0c" stroke-width="4"><path d="M960 400q112 34 226 0M942 470h266M932 500h286"/><circle cx="1072" cy="338" r="54"/></g>
+    ${gem(0, 984, 252, 21, 17, '#8f3ff0')}${gem(1, 1045, 246, 21, 17, '#2f7bff')}${gem(2, 1107, 248, 21, 17, '#ff2f3d')}${gem(3, 1166, 256, 20, 17, '#ff8a1f')}${gem(4, 1246, 296, 17, 21, '#22d05a')}${gem(5, 1072, 338, 38, 34, '#ffe23a')}`); },
+
+  // Walk without rhythm. It comes further out of the sand with every tick.
+  dune: () => svg(`<circle cx="860" cy="120" r="46" fill="var(--glow)" opacity=".9"/><circle cx="952" cy="76" r="22" fill="var(--glow)" opacity=".7"/>
+    <path d="M480 400Q700 300 900 360T1440 310V560H480Z" fill="#d98a4e"/>
+    <g class="worm"><path d="M1020 600Q990 330 1070 200 1130 110 1230 128 1330 150 1338 280 1350 430 1330 600Z" fill="#6b341a"/>
+      <g fill="none" stroke="#3b1a0c" stroke-width="7" opacity=".6">${range(8).map(i => `<path d="M${1022 + (i < 4 ? (3 - i) * 13 : 0)} ${262 + i * 40}q${150 - i * 2} ${54 - i * 3} ${308 - (i < 4 ? (3 - i) * 10 : 0)} ${i * 2}"/>`).join('')}</g>
+      <ellipse cx="1178" cy="196" rx="112" ry="84" transform="rotate(-18 1178 196)" fill="#8a4a26"/><ellipse cx="1172" cy="194" rx="88" ry="64" transform="rotate(-18 1172 194)" fill="#1c0a05"/>
+      <g fill="#f4dcb8">${range(26).map(i => `<path transform="translate(1172 194) rotate(-18) rotate(${(i * 360 / 26).toFixed(1)}) scale(1 .8)" d="M-5-82L0-46 5-82Z"/>`).join('')}</g><ellipse cx="1170" cy="196" rx="26" ry="18" transform="rotate(-18 1170 196)" fill="#d8662a" opacity=".55"/></g>
+    <path d="M900 470q90-70 160-52 60 16 110-14 70 30 130-4 80 24 140 40v120H880Z" fill="#c2733a"/><path d="M480 480Q700 420 880 470T1440 450V560H480Z" fill="#8a4420"/>
+    <g class="spice" fill="var(--glow)">${range(26).map(i => `<circle cx="${620 + i * 131 % 800}" cy="${250 + i * 67 % 260}" r="${1.5 + i % 3}" opacity="${.35 + i % 4 * .15}"/>`).join('')}</g>
+    <g fill="#1d0f07"><path d="M800 452l5-44q9-8 18 0l7 44Z"/><circle cx="814" cy="400" r="7.5"/><path d="M836 452l2-62h3l2 62Z"/></g>`),
+
+  // A bedroom at night. One more soldier drops in for every tenth of the way.
+  'toy-story': () => svg(`<path d="M480 0h960v430H480Z" fill="#6db9ea"/><g fill="#fff" opacity=".92">${[[640, 90, 1], [820, 210, .8], [1010, 80, .9], [1390, 250, 1], [660, 320, .9], [980, 330, .75], [1400, 60, .7]].map(([x, y, k]) => `<path transform="translate(${x} ${y}) scale(${k})" d="M-50 18q-24-2-20-22 4-18 24-14 8-26 36-22 22 4 24 22 26-6 32 14 4 22-20 22Z"/>`).join('')}</g>
+    <path d="M480 430h960v130H480Z" fill="#b8773c"/><path d="M480 416h960v20H480Z" fill="#fff"/><g stroke="#8d5525" stroke-width="3"><path d="M480 470h960M480 512h960M700 436v34M900 470v42M1120 436v34M1290 512v48M780 512v48"/></g>
+    <path d="M1100 60h190v210h-190Z" fill="#fff"/><path d="M1112 72h166v186h-166Z" fill="#14234f"/><circle cx="1230" cy="120" r="24" fill="#fff7cf"/><g fill="#fff"><circle cx="1140" cy="100" r="2.5"/><circle cx="1166" cy="150" r="2"/><circle cx="1250" cy="200" r="2.5"/><circle cx="1132" cy="214" r="2"/></g><path d="M1191 72v186M1112 165h166" stroke="#fff" stroke-width="8"/>
+    <g class="toy-rocket"><path d="M-14 46q14 40 28 0Z" fill="#ff8a1f"/><path d="M-20 40q-8-60 20-96 28 36 20 96Z" fill="#fff"/><path d="M-13-28Q-6-44 0-56 6-44 13-28Z" fill="#d8232a"/><circle cy="-6" r="9" fill="#3aa0e8"/><path d="M-20 14l-18 34 20-8ZM20 14l18 34-20-8Z" fill="#d8232a"/></g>
+    <g class="toybox"><path d="M1160 390h230v120h-230Z" fill="#d9a35c"/><path d="M1160 390h230v26h-230Z" fill="#f0c27e"/><path d="M1148 384l18-60h222l16 60Z" fill="#a8672c"/><text x="1275" y="476" text-anchor="middle" font-family="Luckiest Guy" font-size="44" fill="#1c5c9c">TOYS</text></g>
+    ${[[960, 446, '#d8232a', 'A'], [1024, 446, '#2f7cc4', 'B'], [992, 384, '#2e9e4a', 'D'], [1088, 446, '#f0b81e', 'C']].map(([x, y, c, l]) => `<rect x="${x}" y="${y}" width="60" height="60" rx="5" fill="#f6dfb4" stroke="${c}" stroke-width="7"/><text x="${x + 30}" y="${y + 46}" text-anchor="middle" font-family="Luckiest Guy" font-size="42" fill="${c}">${l}</text>`).join('')}
+    ${[[690, 200], [770, 130], [856, 240], [930, 160], [1040, 250], [720, 350], [810, 330], [900, 360], [1335, 110], [1385, 235]].map(([x, y], i) => `<g class="trooper" style="--i:${i}"><g transform="translate(${x} ${y})"><path d="M-34-34q34-46 68 0-8-8-17 0-8-8-17 0-9-8-17 0-9-8-17 0Z" fill="#e9f3d0"/><path d="M-34-34L-4 6M34-34L4 6M0-34V4" stroke="#fff" stroke-width="1.5"/><g fill="#2f7d32"><circle cy="4" r="6"/><path d="M-7 10H7l2 18-5 18H-4l-5-18ZM-7 12l-10-14 5-2 9 11ZM7 12l10-14-5-2-9 11Z"/></g></g></g>`).join('')}`),
+
+  // A web that spins itself outward, and somebody using it.
+  'spider-man': () => { const at = (i, r) => { const a = (i * 24 + 8) * Math.PI / 180; return [1130 + Math.cos(a) * r, 210 + Math.sin(a) * r].map(n => n.toFixed(0)).join(' '); };
+    return svg(`<defs><pattern id="halftone" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="4" fill="#ff2f6e"/></pattern></defs><circle cx="1130" cy="230" r="230" fill="#ff4f81" opacity=".75"/><circle cx="1130" cy="230" r="300" fill="url(#halftone)" opacity=".6"/>
+    <path d="M480 560V380h70v-50h70v90h50V270h84v120h56V320h70v240ZM1180 560V360h60V250h80v110h50v-60h70v260Z" fill="#170a5a"/>
+    <path d="M560 560V460h90v-40h76v60h60v-70h90v150ZM1090 560V450h80v40h66V400h90v80h114v80Z" fill="var(--land)"/>
+    <g fill="var(--glow)">${range(30).map(i => `<rect x="${[576, 612, 670, 804, 838, 1110, 1140, 1254, 1286, 1360][i % 10]}" y="${486 + Math.floor(i / 10) * 24}" width="10" height="13" opacity="${i * 7 % 4 ? .8 : .15}"/>`).join('')}</g>
+    <g fill="none" stroke="#fff" stroke-width="2.5"><path d="${range(15).map(i => `M1130 210L${at(i, 640)}`).join('')}" opacity=".55"/>
+    ${range(9).map(k => `<path class="strand" style="--i:${k}" d="M${at(0, 44 + k * 48)}${range(15).map(i => `Q${at(i + .5, (44 + k * 48) * .86)} ${at(i + 1, 44 + k * 48)}`).join('')}"/>`).join('')}</g>
+    <g class="swinger"><path d="M900-260V214" stroke="#fff" stroke-width="3.5"/><g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M900 214l10 44" stroke="#d8172a" stroke-width="13"/><path d="M912 262l-34 14 -10-30" stroke="#d8172a" stroke-width="12"/><path d="M912 260l-6 48" stroke="#d8172a" stroke-width="25"/><path d="M906 312l40 6 4 38M904 314l-26 26-26-10" stroke="#2549d8" stroke-width="15"/><path d="M950 356l8 16M852 330l-14 10" stroke="#d8172a" stroke-width="13"/></g><circle cx="928" cy="246" r="17" fill="#d8172a"/><path d="M924 240l10 4-6 7ZM938 240l4 5-6 6Z" fill="#fff"/></g>`); },
+
+  // Somebody's swamp. The lights come on, and so do the warning signs.
+  shrek: () => { const sign = (i, x, y, a, l) => `<g class="notice" style="--i:${i}"><g transform="translate(${x} ${y}) rotate(${a})"><path d="M-5 0h10v88h-10Z" fill="#5a3512"/><path d="M-62-36l120-4 8 38-126 6Z" fill="#c08a48" stroke="#5a3512" stroke-width="4"/><text y="-8" text-anchor="middle" font-family="Chelsea Market" font-size="21" fill="#2a1505">${l}</text></g></g>`;
+    return svg(`<circle cx="1300" cy="110" r="70" fill="#fdf6c0"/><circle cx="1300" cy="110" r="110" fill="#fdf6c0" opacity=".25"/>
+    <g fill="#3d6322" opacity=".85"><path d="M480 420q20-140 90-150 20-90 100-60 60-70 120 20 90-10 90 90 60 30 40 110ZM1240 440q0-120 70-140 30-70 130-60v210Z"/></g>
+    <path d="M480 420q240-50 480-20t480-20v180H480Z" fill="#4d7426"/>
+    <path d="M930 460q26-60 22-160-2-60 40-110 20-40 90-44 80-2 104 46 34 60 30 120 0 90 40 150Z" fill="#6b4520"/><path d="M930 206q60-90 150-92t156 88q-80-34-152-32t-154 36Z" fill="#7f9a35"/><path d="M1136 128V66q18-12 36 0v80Z" fill="#8a7a62"/>
+    <g stroke="#4a2d10" stroke-width="5" fill="none" opacity=".7"><path d="M968 440q22-90 14-190M1210 440q-30-90-22-200M1000 210q-6 40 0 70"/></g>
+    <path d="M1042 460V356q0-44 42-44t42 44v104Z" fill="#3a210a"/><path d="M1052 460V360q0-36 32-36t32 36v100Z" fill="#8f5c26"/><circle cx="1106" cy="404" r="5" fill="#ffd65a"/><path d="M1074 344q10-12 20 0 4 14-10 24-14-10-10-24Z" fill="#3a210a"/>
+    <g class="cosy" fill="#ffd65a"><circle cx="1010" cy="330" r="22"/><circle cx="1164" cy="320" r="24"/></g><g stroke="#3a210a" stroke-width="5" fill="none"><circle cx="1010" cy="330" r="22"/><path d="M1010 308v44M988 330h44M1164 296v48M1140 320h48"/><circle cx="1164" cy="320" r="24"/></g>
+    <g class="smoke" fill="#f7f3c4" opacity=".6"><circle cx="1158" cy="40" r="15"/><circle cx="1178" cy="10" r="22"/></g>
+    <path d="M480 500q160-34 300-10t300-6 360 4v80H480Z" fill="#7a8f2a"/><g fill="none" stroke="#b9c95a" stroke-width="4" opacity=".8"><path d="M640 524h90M860 534h120M1200 520h110"/></g>
+    ${sign(0, 850, 416, -5, 'KEEP OUT')}${sign(2, 700, 440, 6, 'GO AWAY')}${sign(4, 1322, 410, 4, 'NO ENTRY')}${sign(6, 940, 490, -3, 'STILL NO')}${sign(8, 1210, 484, 5, 'OH, FINE')}`); },
+
+  // Higher with every tick, and fire at the top.
+  dragons: () => svg(`<circle cx="1010" cy="330" r="120" fill="#fff3d6"/><circle cx="1010" cy="330" r="190" fill="#fff3d6" opacity=".3"/>
+    <g fill="#b85a6c" opacity=".7"><path d="M720 560l20-240 34-60 30 40 26 260ZM1290 560l16-330 40-70 44 50 30 350Z"/></g><g fill="#6d3550"><path d="M620 560l14-160 30-44 36 60 20 144ZM1150 560l20-190 26-40 40 56 26 174Z"/><path d="M1168 372q26-52 70 14-30-12-70-14ZM632 402q30-54 68 14-30-14-68-14Z" fill="#5f8f4a"/></g>
+    ${range(3).map(i => `<path class="swell" style="--d:${-i * 1.7}s" d="M400 ${486 + i * 26}${range(12).map(() => 'q48 -18 96 0').join('')}V620H400Z" fill="${['#8a4a68', '#5c3050', '#331c38'][i]}"/>`).join('')}
+    <g class="drift" fill="#fff" opacity=".8"><path d="M690 170q-6-30 30-30 14-34 54-22 30-22 56 8 40-4 40 28 26 0 26 16Z"/><path d="M1220 330q0-24 28-24 14-28 46-16 28-14 46 10 32 0 32 30Z"/></g>
+    <g class="soar"><g class="plasma"><path d="M770 246L560 330l150-30-110 74 180-110Z" fill="#7fd4ff"/><circle cx="700" cy="286" r="34" fill="#fff" opacity=".85"/></g>
+      <path class="wing" d="M930 246Q990 90 1180 40 1130 90 1150 130 1090 120 1080 170 1030 160 1010 250Z" fill="#241a38"/>
+      <path d="M764 246q4-24 34-32l6-22 16 18 12-22 10 28q40 8 80 14 70-10 130 14 80 30 160 20 40-4 60-30l34-16-6 24 26 14-34 8q-30 36-90 40-80 6-150-14-60 26-130 14-60-10-96-34-50 6-62-24Z" fill="#120c20"/><path d="M790 230q10-10 22-2-8 14-22 2Z" fill="#b6f04a"/><path d="M1214 262l34-16-6 24 26 14-34 8Z" fill="#c0262f"/>
+      <path class="wing" d="M900 252Q900 60 1040-40 1010 30 1044 66 990 72 1000 126 950 130 980 262Z" fill="#120c20"/>
+      <g fill="#4a2a18"><path d="M916 226l6-44q12-12 24 0l10 46Z"/><path d="M924 194l-26 26 6 6 26-18Z"/><circle cx="932" cy="168" r="12"/></g><path d="M920 164q2-16 16-14 12 2 10 16-12-8-26-2Z" fill="#8a4a22"/></g>`),
 };
 export const scene = saga => `<div class="scene" aria-hidden="true">${SCENES[saga.id](saga)}</div>`;
 export const SCENE_IDS = Object.keys(SCENES);

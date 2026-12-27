@@ -15,13 +15,15 @@ export const sagas = SAGAS.map(s => {
 export const whereToWatch = (t, region) => `https://www.themoviedb.org/${t.kind}/${t.tmdb}/watch?locale=${region}`;
 
 const NETFLIX_ORIGINALS = new Set(['t-zero', 'camp-cretaceous', 'chaos-theory', 'skull-island-series']);
-const DISNEY_OWNED = new Set(['star-wars', 'alien', 'predator', 'apes', 'x-men', 'indiana-jones', 'pirates']);
+const DISNEY_OWNED = new Set(['star-wars', 'alien', 'predator', 'apes', 'x-men', 'indiana-jones', 'pirates', 'marvel', 'toy-story']);
+// Sony's Spider-Man films sit in the Marvel saga but are not on Disney+ everywhere.
+const onDisney = (t, sagaId) => t.id === 'spider-friendly' || (DISNEY_OWNED.has(sagaId) && !t.id.startsWith('mcu-spider'));
 
 // Direct title pages, limited to services that plausibly carry the title there.
 export function directLinks(t, sagaId, region) {
   const on = t.on, india = region === 'IN';
   return [
-    on.disney && !india && DISNEY_OWNED.has(sagaId) && ['Disney+', `https://www.disneyplus.com/browse/${on.disney}`],
+    on.disney && !india && onDisney(t, sagaId) && ['Disney+', `https://www.disneyplus.com/browse/${on.disney}`],
     on.hotstar && india && ['JioHotstar', `https://www.hotstar.com/in/${on.hotstar}`],
     // Netflix pages were checked from India only, see scripts/fetch-facts.mjs.
     on.netflix && (india || NETFLIX_ORIGINALS.has(t.id)) && ['Netflix', `https://www.netflix.com/title/${on.netflix}`],

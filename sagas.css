@@ -277,10 +277,84 @@ body.t-rocky .card.seen .cover::after { content: 'WON'; position: absolute; left
 .champion { opacity: calc((var(--seen, 0) - .99) * 100); }
 @keyframes jog { from { transform: translateY(0); } to { transform: translateY(-9px); } }
 
+/* Marvel: six stones, and a ring of sparks around whatever you point at */
+body.t-marvel .hero { --bg: #150b2e; --ink: #f6f0ff; --soft: #c9b9ea; --accent: #ffc655; background: linear-gradient(90deg, #150b2e 40%, #3a1c6e); }
+body.t-marvel :is(.hero h1, .card h3) { font-family: Oswald, sans-serif; font-weight: 700; text-transform: uppercase; }
+body.t-marvel .hero h1 { font-size: clamp(3.6rem, 9vw, 8.5rem); line-height: 1; letter-spacing: .01em; color: #ffc655; text-shadow: 0 5px 0 #7a4d0c; }
+body.t-marvel .card { border-top: 6px solid var(--accent); }
+body.t-marvel .cover::after { content: ''; position: absolute; left: 50%; top: 45%; width: 118%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; scale: .2; opacity: 0; background: repeating-conic-gradient(#fff3b0 0 2deg, #ff9a1f 2deg 5deg, #ff5a0088 5deg 7deg, #0000 7deg 10deg); mask: radial-gradient(closest-side, #0000 84%, #000 88% 95%, #0000); filter: drop-shadow(0 0 8px #ff8a1f); transition: scale .45s ease-out, opacity .2s; }
+body.t-marvel .card:hover .cover::after { opacity: 1; scale: .8; animation: portal 1.6s linear infinite; }
+@keyframes portal { to { rotate: 360deg; } }
+.gem { opacity: calc(var(--seen, 0) * 6 - var(--i)); filter: drop-shadow(0 0 14px currentColor); transition: opacity .8s; }
+.snap { opacity: calc((var(--seen, 0) - .99) * 100); transition: opacity .3s .6s; }
+
+/* Dune: wide letters, long shadows, and eyes gone blue from the spice */
+body.t-dune .hero { background: linear-gradient(90deg, var(--bg) 40%, #eab27c 70%, #f3cd9c); }
+body.t-dune .hero h1 { font-size: clamp(3.2rem, 8vw, 7.5rem); letter-spacing: .3em; text-transform: uppercase; }
+body.t-dune .card h3 { font: 400 1.4rem/1.2 'Josefin Sans', sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+body.t-dune .card { box-shadow: 14px 14px 0 #00000022; }
+body.t-dune .list::before { width: 14px; margin-left: -6px; border-radius: 9px; background: repeating-linear-gradient(#6b341a 0 16px, #3b1a0c 16px 20px); }
+body.t-dune .cover::after { content: ''; position: absolute; inset: 0; background: #1f56ff; mix-blend-mode: color; opacity: 0; transition: opacity .5s; }
+body.t-dune .card:hover .cover::after { opacity: .85; }
+.worm { transform: translateY(calc((1 - var(--seen, 0)) * 215px)); transition: transform 1.4s ease-out; }
+.spice { animation: dust 7s ease-in-out infinite alternate; }
+
+/* Toy Story: cloud wallpaper, crayon colours, and toys that fidget */
+body.t-toy-story { background-image: radial-gradient(closest-side, #ffffff30 97%, #0000), radial-gradient(closest-side, #ffffff30 97%, #0000); background-size: 210px 120px, 260px 170px; background-position: 0 0, 90px 60px; background-repeat: space; }
+body.t-toy-story .hero { background: linear-gradient(90deg, var(--bg) 40%, #6db9ea 60%); }
+body.t-toy-story .hero h1 { font-size: clamp(3rem, 7vw, 6.5rem); text-shadow: 0 4px 0 #d8232a, 0 8px 0 #7d0f16; }
+body.t-toy-story .card { --card: #fffaf0; --ink: #17233d; --soft: #4b5872; --accent: #b81a22; --on: #ffffff; color: var(--ink); border: 6px solid #ffdb3b; border-radius: 18px; overflow: hidden; }
+body.t-toy-story .card:nth-child(3n+2) { border-color: #6fce5a; }
+body.t-toy-story .card:nth-child(3n) { border-color: #ff6a5a; }
+body.t-toy-story .card h3 { font: 400 1.6rem/1.1 'Luckiest Guy', sans-serif; letter-spacing: .02em; }
+body.t-toy-story .card:hover .poster { animation: fidget .55s ease-in-out infinite alternate; }
+@keyframes fidget { from { transform: scale(1.06) rotate(-2deg); } to { transform: scale(1.06) rotate(2deg) translateY(-5px); } }
+.trooper { opacity: calc(var(--seen, 0) * 10 - var(--i)); transform: translateY(calc(min(0, var(--seen, 0) * 10 - var(--i) - 1) * 60px)); transition: opacity .5s, transform 1.2s ease-out; }
+.toy-rocket { transform: translate(calc(1070px - var(--seen, 0) * 10px), calc(330px - var(--seen, 0) * 250px)) rotate(calc(-14deg + var(--seen, 0) * 26deg)); transition: transform 1.2s ease-in-out; }
+
+/* Spider-Man: misprinted colour, and a poster that glitches between worlds */
+body.t-spider-man .hero { background: linear-gradient(90deg, var(--bg) 40%, #7a1fc0 65%, #ff5a7e); }
+body.t-spider-man .hero h1 { color: #fff; font-size: clamp(2.9rem, 6.6vw, 6.2rem); text-shadow: 5px 3px 0 #ff1f4f, -4px -2px 0 #18c8ff; transform: rotate(-3deg); transform-origin: left; }
+body.t-spider-man .card { border: 3px solid #fff; box-shadow: 6px 6px 0 #ff2f5e, -4px -3px 0 #18c8ff; }
+body.t-spider-man .list { gap: 2rem 1.75rem; }
+body.t-spider-man .card h3 { font: 400 1.45rem/1.15 'Permanent Marker', cursive; }
+body.t-spider-man .card:hover .poster { animation: glitch 2.4s steps(1) infinite; }
+/* Slow on purpose: more than three flashes a second can trigger seizures. */
+@keyframes glitch { 0%, 80%, 100% { transform: none; filter: none; } 20% { transform: translate(-7px, 2px) skewX(-3deg); filter: hue-rotate(90deg) saturate(2.4); } 40% { transform: translate(6px, -3px); filter: saturate(0); } 60% { transform: scaleX(1.05) translate(-3px, 0); filter: hue-rotate(-80deg) saturate(2.6); } }
+.strand { opacity: calc(.12 + var(--seen, 0) * 9 - var(--i)); transition: opacity .7s; }
+.swinger { transform-origin: 900px -260px; animation: swing 3.4s ease-in-out infinite alternate; }
+@keyframes swing { from { transform: rotate(-13deg); } to { transform: rotate(17deg); } }
+
+/* Shrek: pages from a storybook that has been in a swamp */
+body.t-shrek .hero { background: linear-gradient(90deg, var(--bg) 40%, #d9d96a 75%, #f1e98a); }
+body.t-shrek .hero h1 { font-size: clamp(3.8rem, 10vw, 9rem); text-shadow: 0 4px 0 #dbe796; }
+body.t-shrek .card { --card: #fbf3d2; border: 7px solid #55290a; border-radius: 9px 14px 8px 16px / 14px 8px 16px 9px; }
+body.t-shrek .card h3 { font: 400 1.6rem/1.15 'Chelsea Market', serif; }
+body.t-shrek .blurb::first-letter { float: left; font: 400 3.1rem/.85 'IM Fell English SC', serif; padding: .08em .04em 0 0; color: var(--accent); }
+body.t-shrek .card:hover .poster { animation: squash .7s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes squash { from { transform: scale(1.02, 1.02); } to { transform: scale(1.09, .95); } }
+.notice { opacity: calc(var(--seen, 0) * 9 - var(--i) + .2); transition: opacity .4s; }
+.cosy { opacity: calc(.25 + var(--seen, 0) * .75); transition: opacity .8s; filter: drop-shadow(0 0 14px #ffd65a); }
+.smoke { animation: loom 5s ease-in-out infinite alternate; }
+
+/* How to Train Your Dragon: shields, sea air and blue fire */
+body.t-dragons .hero { background: linear-gradient(90deg, var(--bg) 38%, #f9cba6 65%, #ffe3b8); }
+body.t-dragons .hero h1 { font-size: clamp(2.5rem, 5.2vw, 5rem); }
+body.t-dragons .card { border: 3px solid #663542; background: radial-gradient(circle at 12px 12px, #663542 4px, #0000 5px), radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), #663542 4px, #0000 5px), var(--card); padding: 10px; }
+body.t-dragons .card h3 { font: 400 1.65rem/1.15 'New Rocker', serif; }
+body.t-dragons .list::before { width: 9px; margin-left: -3px; background: repeating-linear-gradient(-45deg, #663542 0 7px, #c98a5c 7px 14px); }
+body.t-dragons .cover::after { content: ''; position: absolute; inset: 15% -10% -4%; opacity: 0; transform-origin: 50% 100%; background: radial-gradient(ellipse 26% 90% at 24% 100%, #fff, #7fd4ffcc 40%, #0000 72%), radial-gradient(ellipse 30% 100% at 58% 100%, #fff, #4aa8ffcc 45%, #0000 72%), radial-gradient(ellipse 20% 70% at 86% 100%, #fff, #7fd4ffcc 45%, #0000 72%); mix-blend-mode: screen; transition: opacity .25s; }
+body.t-dragons .card:hover .cover::after { opacity: 1; animation: flicker .5s ease-in-out infinite alternate; }
+.soar { transform: translate(40px, calc(150px - var(--seen, 0) * 80px)); transition: transform 1.4s ease-in-out; }
+.wing { transform-origin: 950px 250px; animation: beat 1.7s ease-in-out infinite alternate; }
+@keyframes beat { from { transform: scaleY(1); } to { transform: scaleY(.62); } }
+.plasma { opacity: calc((var(--seen, 0) - .99) * 100); filter: drop-shadow(0 0 22px #7fd4ff); transition: opacity .3s 1s; }
+.drift { animation: dust 14s ease-in-out infinite alternate; }
+
 @media (max-width: 52rem) {
   .crawl { inset: 0; width: 100%; }
   .scene > .code { mask: none; }
   body.t-alien .hero h1 { letter-spacing: .2em; }
-  body:is(.t-apes, .t-jurassic, .t-middle-earth, .t-mad-max, .t-john-wick, .t-pirates, .t-conjuring, .t-transformers, .t-monsterverse, .t-rocky) .scene { background: linear-gradient(var(--sky1), var(--sky2)); }
-  body:is(.t-apes, .t-jurassic, .t-middle-earth, .t-mad-max, .t-john-wick, .t-pirates, .t-conjuring, .t-transformers, .t-monsterverse, .t-rocky) .hero { background: var(--bg); }
+  body:is(.t-apes, .t-jurassic, .t-middle-earth, .t-mad-max, .t-john-wick, .t-pirates, .t-conjuring, .t-transformers, .t-monsterverse, .t-rocky, .t-dune, .t-toy-story, .t-spider-man, .t-shrek, .t-dragons) .scene { background: linear-gradient(var(--sky1), var(--sky2)); }
+  body:is(.t-apes, .t-jurassic, .t-middle-earth, .t-mad-max, .t-john-wick, .t-pirates, .t-conjuring, .t-transformers, .t-monsterverse, .t-rocky, .t-dune, .t-toy-story, .t-spider-man, .t-shrek, .t-dragons) .hero { background: var(--bg); }
 }

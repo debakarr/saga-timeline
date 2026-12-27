@@ -49,18 +49,18 @@ const SERVICES = {
   appleMovie: ['P9586'], appleShow: ['P9751'], hbo: ['P8298'],
 };
 // Wikidata lists IDs for titles a service has since dropped, so keep only pages that still load.
+// Netflix also answers 200 for titles it has dropped, with an empty page marked unavailable.
 const LIVE_CHECKS = {
-  netflix: v => [`https://www.netflix.com/title/${v}`, '/in/title/'],
+  netflix: v => [`https://www.netflix.com/title/${v}`, '/in/title/', '"isAvailable":true'],
   hbo: v => [`https://play.hbomax.com/${v}`, 'hbomax.com/'],
   prime: v => [`https://www.primevideo.com/detail/${v}`, '/detail/'],
 };
 const isLive = async (service, id) => {
   if (!LIVE_CHECKS[service]) return true;
-  const [url, expected] = LIVE_CHECKS[service](id);
+  const [url, expected, marker = ''] = LIVE_CHECKS[service](id);
   try {
     const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(20000) });
-    await res.body?.cancel();
-    return res.ok && res.url.includes(expected);
+    return res.ok && res.url.includes(expected) && (await res.text()).includes(marker);
   } catch { return false; }
 };
 // Apple TV carries a title in some countries and answers 404 in others.
@@ -103,7 +103,9 @@ const seriesPoster = async imdb => {
   return best && { src: best.url, w: best.width, h: best.height };
 };
 
-const MINUTES = { 'godzilla-vs-kong': 113, 'dark-knight': 152 }; // Wikidata is wrong on these, Wikipedia is right
+// Wikidata is wrong or silent on these, Wikipedia is right.
+const EPISODES = { 'spider-noir': 8 };
+const MINUTES = { 'godzilla-vs-kong': 113, 'dark-knight': 152, 'spidey-2': 127, lightyear: 105, 'shrek-3': 93, 'shrek-halls': 21, 'scared-shrekless': 26, 'httyd-2': 102, 'httyd-homecoming': 22 };
 const facts = {};
 for (const [wiki, id] of byWiki) {
   const claims = entities[qids.get(wiki)].claims;
@@ -117,7 +119,7 @@ for (const [wiki, id] of byWiki) {
   const movie = values('P4947')[0], tv = values('P4983')[0];
   const isShow = Boolean(tv && !movie);
   const f = { qid: qids.get(wiki), kind: isShow ? 'tv' : 'movie', tmdb: movie ?? tv, date: (isShow && dates('P580')[0]) || dates('P577')[0] };
-  if (isShow) { f.end = dates('P582').at(-1); f.episodes = Number(values('P1113')[0]?.amount) || undefined; }
+  if (isShow) { f.end = dates('P582').at(-1); f.episodes = EPISODES[id] ?? (Number(values('P1113')[0]?.amount) || undefined); }
   else f.minutes = MINUTES[id] ?? (Number(values('P2047')[0]?.amount) || undefined);
   f.on = Object.fromEntries(Object.entries(SERVICES).map(([k, props]) => [k, values(...props)[0]]).filter(([, v]) => v));
   for (const [service, value] of Object.entries(f.on)) if (!(await isLive(service, value))) delete f.on[service];

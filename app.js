@@ -57,7 +57,7 @@ function renderHome() {
     </section>
     <nav aria-label="Sagas">
       ${[sagas.slice(0, half), sagas.slice(half)].map(row => `<div class="shelf">${row.map((s, i) => `
-        <a class="spine t-${s.id}" href="#/${s.id}" style="--titles:${s.titles.length};--dip:${[0, 22, 8, 30, 14, 4, 26, 12, 34, 6, 20, 10][i % 12]}px" data-caption="${esc(s.tagline)}">
+        <a class="spine t-${s.id}" href="#/${s.id}" style="--titles:${Math.min(s.titles.length, 24)};--dip:${[0, 22, 8, 30, 14, 4, 26, 12, 34, 6, 20, 10][i % 12]}px" data-caption="${esc(s.tagline)}">
           ${poster(s.titles.find(t => t.id === s.front), { wide: s.layout === 'quad' })}
           ${tangle(s, { width: 100, height: 400 })}
           <span class="spine-name">${esc(s.name)}</span>

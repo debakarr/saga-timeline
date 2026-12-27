@@ -26,6 +26,12 @@
 .t-monsterverse  { --bg: #540b3d; --card: #6d1450; --ink: #fff0f6; --soft: #f0b9d4; --accent: #6df2ff; --on: #1b0214; --sky1: #ff5f8f; --sky2: #4a0a4c; --land: #16020f; --glow: #6df2ff; --line: #ffc4d6; --face: 'Dela Gothic One'; }
 .t-hunger-games  { --bg: #f2dbe4; --card: #fff6f9; --ink: #2a0f1d; --soft: #6a4356; --accent: #96104c; --on: #fff3dc; --sky1: #7a2f1a; --sky2: #140d12; --land: #050304; --glow: #ffb03a; --line: #e9c98a; --face: 'Cinzel'; }
 .t-rocky         { --bg: #99121b; --card: #7c0c14; --ink: #fff6ea; --soft: #ffcfc2; --accent: #ffd54a; --on: #2b0508; --sky1: #ffc27a; --sky2: #4c5f96; --land: #1a1530; --glow: #fff0c0; --line: #f6e8d8; --face: 'Anton'; }
+.t-marvel        { --bg: #cfc3ea; --card: #f3eefc; --ink: #1a1030; --soft: #4b3f6b; --accent: #9c0d1e; --on: #ffffff; --sky1: #6a3fb0; --sky2: #1a0e3a; --land: #07030f; --glow: #ffb53a; --line: #e8dcff; --face: 'Oswald'; }
+.t-dune          { --bg: #cc8f5e; --card: #e6bc8f; --ink: #1d0f07; --soft: #4a2912; --accent: #13276a; --on: #f7e6cf; --sky1: #f2b77a; --sky2: #a8562b; --land: #3b1a0c; --glow: #fff0cf; --line: #fbe3c2; --face: 'Josefin Sans'; }
+.t-toy-story     { --bg: #1c5c9c; --card: #174a80; --ink: #ffffff; --soft: #d5e8fb; --accent: #ffdb3b; --on: #1a1a2e; --sky1: #8fd0f7; --sky2: #2f7cc4; --land: #0d2c50; --glow: #ffdb3b; --line: #ffffff; --face: 'Luckiest Guy'; }
+.t-spider-man    { --bg: #3a1fb0; --card: #2b1690; --ink: #ffffff; --soft: #d3c9ff; --accent: #ffb3c1; --on: #1b0a4a; --sky1: #ff4f81; --sky2: #2a1190; --land: #0c0530; --glow: #ffe14d; --line: #ffffff; --face: 'Permanent Marker'; }
+.t-shrek         { --bg: #a9c23c; --card: #dbe796; --ink: #1c2307; --soft: #414b12; --accent: #55290a; --on: #fbf6d8; --sky1: #e9e27a; --sky2: #56802c; --land: #1d2c0c; --glow: #ffd65a; --line: #f7f3c4; --face: 'Chelsea Market'; }
+.t-dragons       { --bg: #f3b8a2; --card: #fde4d8; --ink: #2b1420; --soft: #663542; --accent: #7a1730; --on: #fff3ec; --sky1: #ffd9a8; --sky2: #d9707a; --land: #2a1a30; --glow: #7fd4ff; --line: #fff3ec; --face: 'New Rocker'; }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
